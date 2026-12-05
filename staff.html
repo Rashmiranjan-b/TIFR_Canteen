@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F4C45">
+<title>TIFR Canteen — Staff &amp; Owner</title>
+<style>
+:root{
+  --bg:#F7F2EA; --card:#FFFFFF; --ink:#2B2118; --muted:#6B5D4F; --line:#E6DACB; --soft:#F3EADD;
+  --brand:#0F4C45; --brand-2:#14695E; --gold:#FFD9A8; --cta:#C2410C; --cta-2:#9A3412;
+  --veg:#14803A; --nonveg:#A33A12;
+  --ok-bg:#E5F5EA; --ok:#0B5D2A; --warn-bg:#FFF3D6; --warn:#7A4A00; --info-bg:#E6F0FB; --info:#174A85; --bad-bg:#FDE8E6; --bad:#8F1D12; --vio-bg:#EFE9FB; --vio:#4B2A8A;
+  --shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand-2)}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1280px;margin:0 auto;padding:0 14px}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 0,rgba(255,217,168,.35),transparent 45%),linear-gradient(160deg,#0C3F39,#14695E)}
+.login-card{width:100%;max-width:400px;background:var(--card);border-radius:24px;padding:26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.login-card .logo{width:56px;height:56px;border-radius:16px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;margin-bottom:12px}
+.login-card h1{margin:0 0 4px;font-size:24px}
+.login-card p{margin:0 0 18px;color:var(--muted)}
+
+/* top bar */
+.top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.top h1{font-size:17px;margin:0;line-height:1.2}
+.top h1 small{display:block;font-weight:600;opacity:.8;font-size:12.5px}
+.top .who{margin-left:auto;display:flex;align-items:center;gap:8px}
+.role{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#3B2205;padding:3px 8px;border-radius:999px}
+@media (max-width:520px){#whoName{display:none}.top h1 small{display:none}}
+.top button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap}
+.nav button[aria-current="page"]{background:#fff;color:var(--brand);border-color:#fff}
+
+main{padding:16px 0 60px}
+h2{font-size:21px;margin:4px 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.gap{height:14px}
+
+/* buttons & inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid transparent;font-weight:800;font-size:14.5px;white-space:nowrap;background:var(--soft);color:var(--ink)}
+.btn:hover{filter:brightness(.97)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-p{background:var(--cta);color:#fff}
+.btn-b{background:var(--brand);color:#fff}
+.btn-ok{background:var(--veg);color:#fff}
+.btn-bad{background:#fff;border-color:#E3A59D;color:var(--bad)}
+.btn-o{background:#fff;border-color:var(--line)}
+.btn-lg{min-height:52px;font-size:16px;padding:0 20px}
+.btn-block{width:100%}
+.input{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #D9CBB9;background:#fff;font-size:16px}
+.input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(20,105,94,.18)}
+textarea.input{min-height:80px;resize:vertical}
+.field{display:block;margin-bottom:12px}
+.field>span{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+.field>span em{font-style:normal;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+@media (max-width:560px){.grid3{grid-template-columns:1fr 1fr}}
+.err{color:var(--bad);font-weight:700;font-size:14px;margin:0 0 10px}
+.okmsg{color:var(--ok);font-weight:700;font-size:14px}
+
+/* pills & chips */
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12.5px;white-space:nowrap}
+.p-pending{background:var(--warn-bg);color:var(--warn)}
+.p-counter{background:var(--info-bg);color:var(--info)}
+.p-paid{background:var(--ok-bg);color:var(--ok)}
+.p-cancel{background:var(--bad-bg);color:var(--bad)}
+.b-Booked{background:var(--soft);color:#4D3F31}
+.b-Preparing{background:var(--warn-bg);color:var(--warn)}
+.b-Ready{background:var(--vio-bg);color:var(--vio)}
+.b-Delivered{background:var(--ok-bg);color:var(--ok)}
+.b-Cancelled{background:var(--bad-bg);color:var(--bad)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13.5px}
+.chips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chips .n{opacity:.75;margin-left:4px}
+.vm{display:inline-grid;place-items:center;width:16px;height:16px;border:2px solid var(--veg);border-radius:3px;vertical-align:-3px;margin-right:4px;background:#fff}
+.vm:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--veg)}
+.vm.nv{border-color:var(--nonveg)}.vm.nv:after{border-radius:0;width:0;height:0;background:none;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid var(--nonveg)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);border-top:4px solid var(--brand-2)}
+.stat .l{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stat .v{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat.big{border-top-color:var(--cta)}.stat.big .v{color:var(--cta-2);font-size:28px}
+.stat.warn{border-top-color:#D99A00}.stat.info{border-top-color:#2F6FB7}
+.strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.strip .pill{font-size:13.5px;padding:6px 12px}
+
+/* orders table -> cards on mobile */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;font-size:14px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#FBF7F1;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid #F0E7DA;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.cancelled td{opacity:.6}
+.tok{font-size:18px;font-weight:900;letter-spacing:.02em;color:var(--brand);white-space:nowrap}
+.items{margin:0;padding:0;list-style:none}
+.items li{white-space:nowrap}
+.acts{display:flex;flex-direction:column;gap:6px;min-width:160px}
+.acts select{min-height:40px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px;background:#fff;font-weight:600;font-size:14px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:4px 8px;font-size:13px;font-weight:600;margin-top:4px;display:inline-block}
+@media (max-width:860px){
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl{background:none;box-shadow:none}
+  .tbl thead{display:none}
+  .tbl tr{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-bottom:12px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  .tbl td{border:0;padding:0}
+  .tbl td[data-l]:before{content:attr(data-l);display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .tbl td.wide{grid-column:1/-1}
+  .tbl td.tokcell:before{display:none!important}
+  .acts{flex-direction:row;flex-wrap:wrap}
+  .acts .btn{flex:1}
+}
+
+/* lists */
+.list-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #F0E7DA}
+.list-row:last-child{border-bottom:0}
+.thumb{width:52px;height:52px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px;overflow:hidden;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.price-in{width:92px;min-height:42px;padding:6px 8px;border-radius:10px;border:1.5px solid #D9CBB9;font-weight:800;text-align:right}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:44px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:46px;height:28px;border-radius:999px;background:#D8CCBC;position:relative;transition:background .2s;flex:none}
+.switch .track:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked+.track{background:var(--veg)}
+.switch input:checked+.track:after{transform:translateX(18px)}
+.switch input:focus-visible+.track{outline:3px solid #F59E0B;outline-offset:2px}
+.cat-h{margin:18px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fb{display:grid;gap:10px}
+.fb .card{display:flex;gap:12px}
+.fb .face{font-size:34px;line-height:1}
+
+/* big toggle */
+.seg{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:48px;padding:0 20px;border-radius:10px;border:0;background:transparent;font-weight:800}
+.seg button[aria-pressed="true"].open{background:var(--veg);color:#fff}
+.seg button[aria-pressed="true"].closed{background:#B42318;color:#fff}
+.banner-prev{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:800;margin-top:8px}
+
+/* modal */
+.modal-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,22,14,.5)}
+@media (min-width:640px){.modal-wrap{align-items:center}}
+.modal{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px}
+@media (min-width:640px){.modal{border-radius:22px}}
+.modal h2{margin-top:0;padding-right:40px}
+.modal .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:var(--shadow);font-size:18px;margin:-4px -4px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;background:#2B2118;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;max-width:calc(100% - 32px);box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.demo{background:var(--warn-bg);color:var(--warn);text-align:center;font-weight:700;font-size:13px;padding:6px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(0,0,0,.15);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo" hidden>Demo mode — sample data. Log in as <b>owner</b> or <b>staff</b> with any password.</div>
+
+<!-- ============ LOGIN ============ -->
+<section id="loginView" class="login" hidden>
+  <form class="login-card" id="loginForm" novalidate>
+    <!-- LOGO PLACEHOLDER: replace the TIFR badge with <img src="YOUR_LOGO_URL" alt="TIFR Hyderabad logo"> -->
+    <div class="logo" aria-hidden="true">TIFR</div>
+    <h1>Staff &amp; Owner login</h1>
+    <p>TIFR Canteen dashboard</p>
+    <label class="field"><span>Username</span><input class="input" id="lgUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="field"><span>Password</span><input class="input" id="lgPass" type="password" autocomplete="current-password" required></label>
+    <label class="switch" style="margin-bottom:8px"><input type="checkbox" id="lgShow"><span class="track" aria-hidden="true"></span>Show password</label>
+    <p class="err" id="lgErr" role="alert" hidden></p>
+    <button class="btn btn-p btn-lg btn-block" id="lgBtn" type="submit">Log in</button>
+  </form>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="appView" hidden>
+  <header class="top">
+    <div class="wrap">
+      <h1>TIFR Canteen <small id="topDate"></small></h1>
+      <div class="who"><span id="whoName" class="small"></span><span id="whoRole" class="role"></span>
+        <button type="button" data-act="chpw" aria-label="Change my password">🔑</button>
+        <button type="button" data-act="logout">Log out</button></div>
+    </div>
+    <div class="wrap"><nav class="nav" id="nav" aria-label="Dashboard sections"></nav></div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1"></main>
+</div>
+
+<div id="modal" class="modal-wrap" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modalBox"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   CONFIG — paste the same Apps Script web app URL as in index.html
+   ===================================================================== */
+var API_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE'; // <<< PLACEHOLDER (ends with /exec)
+
+var TZ = 'Asia/Kolkata';
+var IN_GAS = !!(window.google && google.script && google.script.run);
+var DEMO = !IN_GAS && !/^https:\/\/script\.google\.com\//.test(API_URL);
+var CATS = ['Breakfast', 'Lunch', 'Snack', 'Dinner', 'Beverage', 'Thali'];
+var BOOK = ['Booked', 'Preparing', 'Ready', 'Delivered', 'Cancelled'];
+var NEXT = {Booked: ['Preparing', '👨‍🍳 Start preparing'], Preparing: ['Ready', '🔔 Mark ready'], Ready: ['Delivered', '✅ Mark delivered']};
+var PAYC = {'Pending verification':'p-pending', 'Pay at counter':'p-counter', 'Paid':'p-paid', 'Cash received':'p-paid'};
+
+var SECTIONS = [
+  {id:'orders', label:'🧾 Orders'}, {id:'cash', label:'💵 Cash'}, {id:'totals', label:'📊 Totals'}, {id:'status', label:'🟢 Open / Closed'},
+  {id:'menu', label:'🍛 Menu', owner:true}, {id:'news', label:'📣 News & Settings', owner:true}, {id:'feedback', label:'💬 Feedback', owner:true},
+  {id:'users', label:'👥 Staff accounts', owner:true}, {id:'export', label:'⬇️ Export', owner:true}
+];
+
+function $(s, el){ return (el||document).querySelector(s); }
+function $all(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function rs(n){ return 'Rs ' + Number(n||0).toFixed(2); }
+function businessDate(){ return new Date(Date.now() - 4*3600*1000).toLocaleDateString('en-CA', {timeZone: TZ}); }
+function timeOf(s){ return s ? String(s).slice(11, 16) : ''; }
+function vm(nv){ return '<span class="vm' + (/non/i.test(nv) ? ' nv' : '') + '" role="img" aria-label="' + (/non/i.test(nv) ? 'Non-veg' : 'Veg') + '"></span>'; }
+
+var sess = (function(){ try { return JSON.parse(sessionStorage.getItem('tifr_staff') || 'null'); } catch(e){ return null; } })();
+function saveSess(s){ sess = s; try { if (s) sessionStorage.setItem('tifr_staff', JSON.stringify(s)); else sessionStorage.removeItem('tifr_staff'); } catch(e){} }
+var V = {section:'orders', filter:'active', q:'', data:null, menu:null, timer:null};
+
+/* ---------- API ---------- */
+function api(action, data){
+  var req = Object.assign({action: action, session: sess && sess.session}, data || {});
+  var unwrap = function(j){
+    if (!j || j.ok === false) {
+      var e = new Error((j && j.error) || 'Something went wrong.'); e.code = j && j.code;
+      if (e.code === 'AUTH') { saveSess(null); showLogin(e.message); }
+      throw e;
+    }
+    return j.data;
+  };
+  if (DEMO) return demoApi(req).then(function(d){ return d; }, function(e){ if (e.code === 'AUTH') { saveSess(null); showLogin(e.message); } throw e; });
+  if (IN_GAS) return new Promise(function(res, rej){
+    google.script.run.withSuccessHandler(function(t){ try { res(unwrap(JSON.parse(t))); } catch(e){ rej(e); } })
+      .withFailureHandler(function(){ rej(new Error('Network problem. Please try again.')); }).api(req);
+  });
+  return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(req)})
+    .then(function(r){ return r.json().catch(function(){ throw new Error('Unexpected reply from the server.'); }); }, function(){ throw new Error('Could not reach the server. Check your internet.'); })
+    .then(unwrap);
+}
+
+/* ---------- login ---------- */
+function showLogin(msg){
+  stopAuto();
+  $('#appView').hidden = true; $('#loginView').hidden = false; closeModal();
+  var e = $('#lgErr'); e.hidden = !msg; e.textContent = msg || '';
+  setTimeout(function(){ $('#lgUser').focus(); }, 50);
+}
+$('#lgShow').addEventListener('change', function(e){ $('#lgPass').type = e.target.checked ? 'text' : 'password'; });
+$('#loginForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var u = $('#lgUser').value.trim(), p = $('#lgPass').value, err = $('#lgErr'), btn = $('#lgBtn');
+  err.hidden = true;
+  if (!u || !p) { err.textContent = 'Please enter your username and password.'; err.hidden = false; return; }
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Logging in…';
+  api('login', {username: u, password: p}).then(function(s){ saveSess(s); $('#lgPass').value = ''; showApp(); })
+    .catch(function(e){ err.textContent = e.message; err.hidden = false; })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Log in'; });
+});
+
+function showApp(){
+  $('#loginView').hidden = true; $('#appView').hidden = false;
+  $('#whoName').textContent = sess.name; $('#whoRole').textContent = sess.role;
+  $('#topDate').textContent = new Date().toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', timeZone: TZ});
+  renderNav(); go(V.section);
+}
+function isOwner(){ return sess && sess.role === 'owner'; }
+function renderNav(){
+  $('#nav').innerHTML = SECTIONS.filter(function(s){ return !s.owner || isOwner(); }).map(function(s){
+    return '<button type="button" data-go="' + s.id + '"' + (s.id === V.section ? ' aria-current="page"' : '') + '>' + esc(s.label) + '</button>';
+  }).join('');
+}
+function go(id){
+  var s = SECTIONS.filter(function(x){ return x.id === id; })[0];
+  if (!s || (s.owner && !isOwner())) id = 'orders';
+  V.section = id; renderNav(); stopAuto();
+  $('#main').innerHTML = '<p class="muted"><span class="spin"></span> Loading…</p>';
+  ({orders: viewOrders, cash: viewCash, totals: viewTotals, status: viewStatus, menu: viewMenu, news: viewNews, feedback: viewFeedback, users: viewUsers, export: viewExport})[id]();
+}
+function stopAuto(){ if (V.timer) clearInterval(V.timer); V.timer = null; }
+function fail(e){ $('#main').innerHTML = '<div class="card"><p class="err">' + esc(e.message) + '</p><button class="btn btn-b" type="button" data-go="' + V.section + '">Try again</button></div>'; }
+
+/* ---------- ORDERS ---------- */
+function loadOrders(){ return api('todayOrders', {}).then(function(d){ V.data = d; return d; }); }
+function viewOrders(){
+  loadOrders().then(renderOrders).catch(fail);
+  V.timer = setInterval(function(){ if (document.visibilityState === 'visible' && $('#modal').hidden && V.section === 'orders') loadOrders().then(renderOrdersKeepFocus).catch(function(){}); }, 30000);
+}
+function filterOrders(list){
+  var q = V.q.toLowerCase();
+  return list.filter(function(o){
+    var f = V.filter;
+    if (f === 'active' && (o.booking_status === 'Delivered' || o.booking_status === 'Cancelled')) return false;
+    if (f === 'upi' && o.payment_status !== 'Pending verification') return false;
+    if (f === 'cash' && o.payment_status !== 'Pay at counter') return false;
+    if (['Ready', 'Delivered', 'Cancelled'].indexOf(f) >= 0 && o.booking_status !== f) return false;
+    if (q && (o.token + ' ' + o.name + ' ' + o.mobile).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function renderOrdersKeepFocus(){ var id = document.activeElement && document.activeElement.id; renderOrders(); if (id && $('#' + id)) $('#' + id).focus(); }
+function renderOrders(){
+  var d = V.data, t = d.totals, all = d.orders;
+  var count = function(f){ var keep = V.filter; V.filter = f; var save = V.q; V.q = ''; var n = filterOrders(all).length; V.filter = keep; V.q = save; return n; };
+  var chips = [['active','Active'],['all','All'],['upi','UPI to verify'],['cash','Cash to collect'],['Ready','Ready'],['Delivered','Delivered'],['Cancelled','Cancelled']];
+  var list = filterOrders(all);
+  $('#main').innerHTML = '<div class="row"><h2 class="grow" style="margin-bottom:0">Today\'s orders</h2><button class="btn btn-o" type="button" data-act="refresh">↻ Refresh</button></div><p class="muted small" style="margin:2px 0 10px">Updated ' + esc(timeOf(d.serverTime)) + ' · refreshes every 30 seconds</p>' +
+    '<div class="strip"><span class="pill p-paid">Paid ' + rs(t.grand) + '</span><span class="pill p-counter">Cash to collect ' + rs(t.cashToCollect) + '</span><span class="pill p-pending">UPI to verify ' + rs(t.upiPending) + '</span><span class="pill b-Booked">' + t.count + ' orders</span></div>' +
+    '<label class="sr" for="oq">Search orders</label><input class="input" id="oq" style="max-width:420px;margin-bottom:8px" type="search" placeholder="🔍 Search token, name or mobile" value="' + esc(V.q) + '">' +
+    '<div class="chips" role="group" aria-label="Filter orders" style="margin-bottom:12px">' + chips.map(function(c){ return '<button type="button" data-filter="' + c[0] + '" aria-pressed="' + (V.filter === c[0]) + '">' + c[1] + '<span class="n">' + count(c[0]) + '</span></button>'; }).join('') + '</div>' +
+    (list.length ? '<table class="tbl"><thead><tr><th>Token</th><th>Customer</th><th>Items</th><th>Amount</th><th>Payment</th><th>Booking</th><th>Actions</th></tr></thead><tbody>' + list.map(orderRow).join('') + '</tbody></table>'
+      : '<div class="card muted">No orders here yet.</div>');
+  $('#oq').addEventListener('input', function(e){ V.q = e.target.value; var pos = e.target.selectionStart; renderOrders(); var el = $('#oq'); el.focus(); el.setSelectionRange(pos, pos); });
+}
+function orderRow(o){
+  var items = (o.items || []).map(function(i){ return '<li>' + i.qty + ' × ' + esc(i.name) + (i.size_label ? ' <span class="muted">(' + esc(i.size_label) + ')</span>' : '') + '</li>'; }).join('');
+  var nx = NEXT[o.booking_status];
+  var payAct = '';
+  if (o.booking_status !== 'Cancelled') {
+    if (o.payment_status === 'Pay at counter') payAct = '<button class="btn btn-ok" type="button" data-cash="' + esc(o.order_id) + '">💵 Cash received</button>';
+    else if (o.payment_status === 'Pending verification') payAct = isOwner()
+      ? '<button class="btn btn-ok" type="button" data-upi="' + esc(o.order_id) + '">✓ UPI received</button><button class="btn btn-bad" type="button" data-upino="' + esc(o.order_id) + '">✗ UPI not found</button>'
+      : '<span class="small muted">Owner will verify UPI</span>';
+  }
+  var payInfo = '<span class="pill ' + (PAYC[o.payment_status] || '') + '">' + esc(o.payment_status) + '</span><div class="small">' + esc(o.payment_method) + (o.upi_utr ? ' · UTR <b>' + esc(o.upi_utr) + '</b>' : '') + '</div>' +
+    (o.paid_at ? '<div class="small muted">Paid ' + esc(timeOf(o.paid_at)) + (o.confirmed_by ? ' · ' + esc(o.confirmed_by) : '') + (o.cash_received_by ? ' · ' + esc(o.cash_received_by) : '') + '</div>' : (o.confirmed_by ? '<div class="small muted">' + esc(o.confirmed_by) + '</div>' : ''));
+  return '<tr class="' + (o.booking_status === 'Cancelled' ? 'cancelled' : '') + '">' +
+    '<td class="tokcell" data-l="Token"><div class="tok">' + esc(o.token) + '</div><div class="small muted">' + esc(timeOf(o.created_at)) + ' · ' + esc(o.meal_type) + '</div></td>' +
+    '<td data-l="Customer"><b>' + esc(o.name) + '</b><div class="small"><a href="tel:' + esc(o.mobile) + '">' + esc(o.mobile) + '</a></div>' + (o.email ? '<div class="small muted">' + esc(o.email) + '</div>' : '') + '</td>' +
+    '<td class="wide" data-l="Items"><ul class="items">' + items + '</ul>' + (o.note ? '<span class="note">📝 ' + esc(o.note) + '</span>' : '') + '</td>' +
+    '<td data-l="Amount"><b>' + rs(o.total_rs) + '</b></td>' +
+    '<td data-l="Payment">' + payInfo + '</td>' +
+    '<td data-l="Booking"><span class="pill b-' + esc(o.booking_status) + '">' + esc(o.booking_status) + '</span></td>' +
+    '<td class="wide" data-l="Actions"><div class="acts">' + (nx ? '<button class="btn btn-b" type="button" data-book="' + esc(o.order_id) + '" data-to="' + nx[0] + '">' + nx[1] + '</button>' : '') + payAct +
+      '<label class="sr" for="bs-' + esc(o.order_id) + '">Set booking status for ' + esc(o.token) + '</label><select id="bs-' + esc(o.order_id) + '" data-bookset="' + esc(o.order_id) + '">' + BOOK.map(function(b){ return '<option' + (b === o.booking_status ? ' selected' : '') + '>' + b + '</option>'; }).join('') + '</select></div></td></tr>';
+}
+function replaceOrder(o){ if (!V.data) return; V.data.orders = V.data.orders.map(function(x){ return x.order_id === o.order_id ? o : x; }); }
+function afterOrderChange(o, msg){ replaceOrder(o); toast(msg); loadOrders().then(function(){ if (V.section === 'orders') renderOrdersKeepFocus(); else if (V.section === 'cash') renderCash(); }); }
+function setBooking(id, status){
+  var o = V.data.orders.filter(function(x){ return x.order_id === id; })[0];
+  var run = function(){ api('updateBooking', {order_id: id, status: status}).then(function(r){ afterOrderChange(r, r.token + ' → ' + status); }).catch(function(e){ toast(e.message); }); };
+  if (status === 'Cancelled') confirmBox('Cancel order ' + (o ? o.token : '') + '?', (o && (o.payment_status === 'Paid' || o.payment_status === 'Cash received')) ? 'This order is already paid — remember to refund the customer.' : 'The customer will see "Cancelled".', 'Cancel order', run);
+  else run();
+}
+
+/* ---------- CASH ---------- */
+function viewCash(){ loadOrders().then(renderCash).catch(fail); }
+function renderCash(){
+  var waiting = V.data.orders.filter(function(o){ return o.payment_status === 'Pay at counter' && o.booking_status !== 'Cancelled'; });
+  var mine = V.data.orders.filter(function(o){ return o.payment_status === 'Cash received'; }).slice(0, 12);
+  $('#main').innerHTML = '<h2>Record cash</h2><form class="card" id="cashForm" novalidate><label class="field"><span>Token number</span>' +
+    '<div class="row"><span style="font-weight:900;font-size:20px">TIFR-</span><input class="input grow" id="cashTok" inputmode="numeric" maxlength="6" placeholder="e.g. 7" style="font-size:22px;font-weight:800;max-width:180px"><button class="btn btn-b btn-lg" type="submit">Find</button></div></label><div id="cashRes" aria-live="polite"></div></form>' +
+    '<div class="gap"></div><div class="card"><h3>Waiting for cash (' + waiting.length + ') · ' + rs(waiting.reduce(function(a, o){ return a + o.total_rs; }, 0)) + '</h3>' +
+    (waiting.length ? waiting.map(function(o){ return '<div class="list-row"><div class="tok" style="min-width:110px">' + esc(o.token) + '</div><div class="grow"><b>' + esc(o.name) + '</b> <span class="small muted">' + esc(timeOf(o.created_at)) + '</span><div class="small">' + (o.items || []).map(function(i){ return i.qty + '× ' + esc(i.name); }).join(', ') + '</div></div><b>' + rs(o.total_rs) + '</b><button class="btn btn-ok" type="button" data-cash="' + esc(o.order_id) + '">💵 Received</button></div>'; }).join('') : '<p class="muted">Nothing pending. 🎉</p>') + '</div>' +
+    '<div class="gap"></div><div class="card"><h3>Recently received</h3>' + (mine.length ? mine.map(function(o){ return '<div class="list-row"><div class="tok" style="min-width:110px">' + esc(o.token) + '</div><div class="grow small">' + esc(timeOf(o.paid_at)) + ' · by ' + esc(o.cash_received_by) + '</div><b>' + rs(o.total_rs) + '</b></div>'; }).join('') : '<p class="muted">No cash recorded yet today.</p>') + '</div>';
+  $('#cashForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var n = $('#cashTok').value.replace(/\D/g, ''); if (!n) return;
+    var tok = 'TIFR-' + ('000' + Number(n)).slice(-Math.max(4, String(Number(n)).length));
+    var o = V.data.orders.filter(function(x){ return x.token === tok; })[0];
+    var box = $('#cashRes');
+    if (!o) { box.innerHTML = '<p class="err">No order with token ' + esc(tok) + ' today. Tap Refresh on Orders if it was just placed.</p>'; return; }
+    box.innerHTML = '<div class="list-row"><div class="tok">' + esc(o.token) + '</div><div class="grow"><b>' + esc(o.name) + '</b><div class="small">' + (o.items || []).map(function(i){ return i.qty + '× ' + esc(i.name); }).join(', ') + '</div><span class="pill ' + (PAYC[o.payment_status] || '') + '">' + esc(o.payment_status) + '</span> <span class="pill b-' + esc(o.booking_status) + '">' + esc(o.booking_status) + '</span></div></div>' +
+      (o.payment_status === 'Pay at counter' && o.booking_status !== 'Cancelled' ? '<button class="btn btn-ok btn-lg btn-block" type="button" data-cash="' + esc(o.order_id) + '">💵 Record cash ' + rs(o.total_rs) + ' received</button>' : '<p class="muted small">No cash needed for this order.</p>');
+  });
+  $('#cashTok').focus();
+}
+function recordCash(id){
+  var o = V.data.orders.filter(function(x){ return x.order_id === id; })[0];
+  confirmBox('Cash received for ' + (o ? o.token : '') + '?', 'Amount: ' + (o ? rs(o.total_rs) : '') + '. This records the time and your name.', 'Yes, received', function(){
+    api('recordCash', {order_id: id}).then(function(r){ afterOrderChange(r, '💵 Cash recorded for ' + r.token); }).catch(function(e){ toast(e.message); });
+  });
+}
+function confirmUpi(id, received){
+  var o = V.data.orders.filter(function(x){ return x.order_id === id; })[0];
+  confirmBox(received ? 'Mark UPI as received?' : 'UPI payment not found?', 'Token ' + (o ? o.token : '') + ' · ' + (o ? rs(o.total_rs) : '') + ' · UTR ' + (o ? o.upi_utr : '') + (received ? '. Only confirm after you see this UTR and amount in the bank / UPI statement.' : '. The order will change to "Pay at counter" so the customer can pay cash.'), received ? 'Yes, received' : 'Mark not found', function(){
+    api('confirmUpi', {order_id: id, received: received}).then(function(r){ afterOrderChange(r, received ? '✓ UPI confirmed for ' + r.token : r.token + ' moved to Pay at counter'); }).catch(function(e){ toast(e.message); });
+  });
+}
+
+/* ---------- TOTALS ---------- */
+function viewTotals(){ loadOrders().then(function(d){
+  var t = d.totals;
+  var st = function(l, v, cls){ return '<div class="stat ' + (cls || '') + '"><div class="l">' + l + '</div><div class="v">' + v + '</div></div>'; };
+  $('#main').innerHTML = '<div class="row"><h2 class="grow">Today\'s totals</h2><button class="btn btn-o" type="button" data-go="totals">↻ Refresh</button></div><p class="muted small">Paid = UPI confirmed + cash received. Cancelled orders are not counted.</p>' +
+    '<div class="stats">' + st('☀️ Breakfast', rs(t.byMeal.Breakfast)) + st('🍛 Lunch', rs(t.byMeal.Lunch)) + st('🥟 Snacks', rs(t.byMeal.Snacks)) + st('🌙 Dinner', rs(t.byMeal.Dinner)) + st('Grand total (paid)', rs(t.grand), 'big') + '</div>' +
+    '<div class="gap"></div><div class="stats">' + st('💵 Cash still to collect', rs(t.cashToCollect), 'info') + st('⏳ UPI awaiting check', rs(t.upiPending), 'warn') + st('UPI confirmed', rs(t.upiPaid)) + st('Cash received', rs(t.cashCollected)) + st('Orders', t.count) + st('Cancelled', t.cancelled) + '</div>' +
+    '<div class="gap"></div><div class="card"><h3>Booking status</h3><div class="row">' + BOOK.map(function(b){ return '<span class="pill b-' + b + '">' + b + ': ' + (t.byBooking[b] || 0) + '</span>'; }).join('') + '</div></div>';
+}).catch(fail); }
+
+/* ---------- OPEN / CLOSED (staff + owner) ---------- */
+function viewStatus(){
+  api('bootstrap', {}).then(function(b){
+    var open = b.status.open;
+    $('#main').innerHTML = '<h2>Canteen status</h2><div class="card"><p class="muted small" style="margin-top:0">This changes the banner customers see at the top of the app.</p>' +
+      '<div class="seg" role="group" aria-label="Canteen status"><button type="button" class="open" data-st="OPEN" aria-pressed="' + open + '">🟢 Open</button><button type="button" class="closed" data-st="CLOSED" aria-pressed="' + !open + '">🔴 Closed</button></div>' +
+      '<div class="gap"></div><label class="field"><span>Banner message <em>(optional — leave empty for the default)</em></span><input class="input" id="stMsg" maxlength="140" placeholder="Canteen is OPEN today" value="' + esc(b.status.message) + '"></label>' +
+      '<div>Customers currently see:</div><div class="banner-prev ' + (open ? 'p-paid' : 'p-cancel') + '" id="stPrev">' + (open ? '🟢 ' : '🔴 ') + esc(b.status.message) + '</div>' +
+      (b.status.reason ? '<p class="small muted">Reason: scheduled shutdown notice — ' + esc(b.status.reason) + '</p>' : '') +
+      '<div class="gap"></div><button class="btn btn-p btn-lg" type="button" data-act="saveStatus">Save status</button></div>';
+    V.stOpen = open;
+  }).catch(fail);
+}
+
+/* ---------- MENU (owner) ---------- */
+function viewMenu(){ api('menuList', {}).then(function(m){ V.menu = m; renderMenu(); }).catch(fail); }
+function renderMenu(){
+  var q = (V.mq || '').toLowerCase(), cat = V.mcat || '';
+  var list = V.menu.filter(function(m){ return (!cat || m.category === cat) && (!q || (m.name + ' ' + m.item_id).toLowerCase().indexOf(q) >= 0); });
+  var html = '<div class="row"><h2 class="grow">Menu manager</h2><button class="btn btn-p" type="button" data-act="addItem">＋ Add item</button></div>' +
+    '<div class="row" style="margin-bottom:6px"><input class="input grow" id="mq" placeholder="Search items" value="' + esc(V.mq || '') + '" aria-label="Search items"><select class="input" id="mcat" style="max-width:200px" aria-label="Category"><option value="">All categories</option>' + CATS.map(function(c){ return '<option' + (c === cat ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
+    '<p class="small muted">Prices save when you press Enter or leave the box. Switch off "Available" to hide an item from customers today.</p>';
+  CATS.forEach(function(c){
+    var items = list.filter(function(m){ return m.category === c; }); if (!items.length) return;
+    html += '<div class="cat-h">' + c + ' · ' + items.length + '</div><div class="card" style="padding:4px 14px">' + items.map(function(m){
+      return '<div class="list-row"><div class="thumb">' + (m.image_url ? '<img src="' + esc(m.image_url) + '" alt="" loading="lazy">' : '🍽️') + '</div>' +
+        '<div class="grow"><b>' + vm(m.veg_nonveg) + esc(m.name) + '</b><div class="small muted">' + esc(m.size_label) + ' · ' + esc(m.item_id) + '</div></div>' +
+        '<label class="sr" for="pr-' + esc(m.item_id) + '">Price of ' + esc(m.name) + ' ' + esc(m.size_label) + '</label><input class="price-in" id="pr-' + esc(m.item_id) + '" type="number" min="0" step="0.5" inputmode="decimal" value="' + m.price_rs + '" data-price="' + esc(m.item_id) + '">' +
+        '<label class="switch"><input type="checkbox" data-avail="' + esc(m.item_id) + '"' + (m.available === 'Y' ? ' checked' : '') + '><span class="track" aria-hidden="true"></span><span class="sr">Available: ' + esc(m.name) + ' ' + esc(m.size_label) + '</span></label>' +
+        '<button class="btn btn-o" type="button" data-edit="' + esc(m.item_id) + '" aria-label="Edit ' + esc(m.name) + '">✏️</button></div>';
+    }).join('') + '</div>';
+  });
+  if (!list.length) html += '<div class="card muted">No items match.</div>';
+  $('#main').innerHTML = html;
+  $('#mq').addEventListener('input', function(e){ V.mq = e.target.value; var p = e.target.selectionStart; renderMenu(); $('#mq').focus(); $('#mq').setSelectionRange(p, p); });
+  $('#mcat').addEventListener('change', function(e){ V.mcat = e.target.value; renderMenu(); $('#mcat').focus(); });
+}
+function itemById(id){ return V.menu.filter(function(m){ return m.item_id === id; })[0]; }
+function saveItem(item, msg){
+  return api('menuSave', {item: item}).then(function(r){
+    var found = false; V.menu = V.menu.map(function(m){ if (m.item_id === r.item_id) { found = true; return r; } return m; });
+    if (!found) V.menu.push(r);
+    toast(msg || 'Saved ' + r.name); return r;
+  });
+}
+function editItem(id){
+  var m = id ? Object.assign({}, itemById(id)) : {category: V.mcat || 'Lunch', veg_nonveg: 'Veg', available: 'Y'};
+  var f = function(k, label, type, extra){ return '<label class="field"><span>' + label + '</span><input class="input" name="' + k + '" type="' + (type || 'text') + '"' + (extra || '') + ' value="' + esc(m[k] == null ? '' : m[k]) + '"></label>'; };
+  openModal('<h2 id="mTitle">' + (id ? 'Edit item' : 'Add item') + '</h2><form id="itemForm" novalidate>' +
+    '<div class="grid2"><label class="field"><span>Category</span><select class="input" name="category">' + CATS.map(function(c){ return '<option' + (c === m.category ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></label>' +
+    '<label class="field"><span>Veg / Non-veg</span><select class="input" name="veg_nonveg"><option' + (!/non/i.test(m.veg_nonveg) ? ' selected' : '') + '>Veg</option><option' + (/non/i.test(m.veg_nonveg) ? ' selected' : '') + '>Non-Veg</option></select></label></div>' +
+    f('name', 'Name') + '<div class="grid2">' + f('size_label', 'Size / quantity <em>(e.g. 1 pc, 2 pcs)</em>') + f('price_rs', 'Price (Rs)', 'number', ' min="0" step="0.5"') + '</div>' +
+    '<p class="small muted" style="margin-top:-6px">Two sizes? Add a second item with the same name and category but a different size — customers will see a size selector.</p>' +
+    f('description', 'Short description') + f('ingredients', 'Major ingredients') + f('preparation', 'Preparation method') +
+    '<div class="grid3">' + f('grams', 'Weight (g)', 'number', ' min="0"') + f('kcal', 'kcal', 'number', ' min="0"') + f('protein_g', 'Protein (g)', 'number', ' min="0" step="0.1"') + f('carbs_g', 'Carbs (g)', 'number', ' min="0" step="0.1"') + f('fat_g', 'Fat (g)', 'number', ' min="0" step="0.1"') + f('fibre_g', 'Fibre (g)', 'number', ' min="0" step="0.1"') + '</div>' +
+    f('includes', 'Thali only: item IDs inside, comma separated <em>(e.g. L01,L02)</em>') +
+    '<label class="field"><span>Photo</span><input class="input" type="file" accept="image/*" id="imgFile"></label><div id="imgPrev" class="row" style="margin:-4px 0 12px">' + (m.image_url ? '<div class="thumb"><img src="' + esc(m.image_url) + '" alt="Current photo"></div><span class="small muted">Current photo</span>' : '<span class="small muted">No photo yet — customers see a friendly placeholder.</span>') + '</div>' +
+    '<input type="hidden" name="image_url" value="' + esc(m.image_url || '') + '">' +
+    '<label class="switch"><input type="checkbox" name="available"' + (m.available === 'Y' ? ' checked' : '') + '><span class="track" aria-hidden="true"></span>Available today</label>' +
+    '<p class="err" id="itemErr" hidden></p><div class="row" style="margin-top:12px"><button class="btn btn-p btn-lg grow" type="submit">Save</button>' + (id ? '<button class="btn btn-bad btn-lg" type="button" data-del="' + esc(id) + '">Delete</button>' : '') + '</div></form>');
+  $('#imgFile').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    $('#imgPrev').innerHTML = '<span class="spin"></span> Uploading photo…';
+    compressImage(file, 900, 0.8).then(function(data){ return api('uploadImage', {item_id: id || '', data: data, mime: 'image/jpeg'}); })
+      .then(function(r){ $('#itemForm [name=image_url]').value = r.url; $('#imgPrev').innerHTML = '<div class="thumb"><img src="' + esc(r.url) + '" alt="New photo"></div><span class="small okmsg">Photo uploaded' + (r.shared ? '' : ' — but your Google account does not allow public links, so customers may not see it (see setup guide).') + '</span>'; if (id) { var it = itemById(id); if (it) it.image_url = r.url; } })
+      .catch(function(er){ $('#imgPrev').innerHTML = '<span class="err">' + esc(er.message) + '</span>'; });
+  });
+  $('#itemForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var fd = new FormData(ev.target), item = {item_id: id || ''};
+    fd.forEach(function(v, k){ item[k] = v; });
+    item.available = ev.target.available.checked ? 'Y' : 'N';
+    if (!item.name.trim()) { $('#itemErr').textContent = 'Please enter a name.'; $('#itemErr').hidden = false; return; }
+    saveItem(item).then(function(){ closeModal(); renderMenu(); }).catch(function(e){ $('#itemErr').textContent = e.message; $('#itemErr').hidden = false; });
+  });
+}
+
+/* ---------- NEWS & SETTINGS (owner) ---------- */
+function viewNews(){
+  Promise.all([api('newsList', {}), api('settingsGet', {})]).then(function(r){ V.news = r[0]; V.settings = r[1]; renderNews(); }).catch(fail);
+}
+var NTYPE = {update:['Update','b-Booked'], offer:['Offer','p-pending'], notice:['Notice','p-counter'], closed:['Closed / shutdown','p-cancel']};
+function renderNews(){
+  var s = V.settings;
+  var inp = function(k, l, ph){ return '<label class="field"><span>' + l + '</span><input class="input" name="' + k + '" value="' + esc(s[k] || '') + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '></label>'; };
+  $('#main').innerHTML = '<div class="row"><h2 class="grow">News &amp; announcements</h2><button class="btn btn-p" type="button" data-act="addNews">＋ Post announcement</button><button class="btn btn-o" type="button" data-act="addShutdown">🔴 Schedule shutdown</button></div>' +
+    '<div class="card" style="padding:4px 14px">' + (V.news.length ? V.news.map(function(n){
+      var t = NTYPE[n.type] || NTYPE.update;
+      return '<div class="list-row"><div class="grow"><span class="pill ' + t[1] + '">' + t[0] + '</span> <b>' + esc(n.title) + '</b><div class="small muted">' + esc(n.message) + '</div><div class="small">' + (n.start_date ? '📅 ' + esc(n.start_date) + (n.end_date ? ' → ' + esc(n.end_date) : '') : 'No dates') + '</div></div>' +
+        '<label class="switch"><input type="checkbox" data-nact="' + esc(n.id) + '"' + (n.active === 'Y' ? ' checked' : '') + '><span class="track" aria-hidden="true"></span><span class="sr">Active</span></label>' +
+        '<button class="btn btn-o" type="button" data-nedit="' + esc(n.id) + '" aria-label="Edit">✏️</button><button class="btn btn-o" type="button" data-ndel="' + esc(n.id) + '" aria-label="Delete">🗑️</button></div>';
+    }).join('') : '<p class="muted">No announcements yet.</p>') + '</div>' +
+    '<p class="small muted">Customers see active items until their end date. A <b>Closed / shutdown</b> item automatically shows "closed" and stops orders on its dates.</p>' +
+    '<h2 style="margin-top:24px">Settings</h2><form class="card" id="setForm" novalidate>' +
+    '<div class="grid2">' + inp('upi_id', 'Canteen UPI ID', 'name@okbank') + inp('upi_payee_name', 'UPI payee name', 'TIFR Canteen') + '</div>' +
+    ((!s.upi_id || /yourcanteen@upi/.test(s.upi_id)) ? '<p class="err">⚠️ The UPI ID is still the placeholder. Set the real one before going live.</p>' : '') +
+    '<div class="row"><label class="switch"><input type="checkbox" name="cash_enabled"' + (s.cash_enabled === 'Y' ? ' checked' : '') + '><span class="track" aria-hidden="true"></span>Accept cash orders</label>' +
+    '<label class="switch"><input type="checkbox" name="chat_enabled"' + (s.chat_enabled === 'Y' ? ' checked' : '') + '><span class="track" aria-hidden="true"></span>AI help chat on</label></div>' +
+    '<h3 style="margin-top:12px">Timings shown to customers</h3><div class="grid2">' + inp('breakfast_time', 'Breakfast') + inp('lunch_time', 'Lunch') + inp('snacks_time', 'Evening snacks') + inp('dinner_time', 'Dinner (post-dinner menu)') + inp('beverages_time', 'Beverages') + '</div>' +
+    '<button class="btn btn-p btn-lg" type="submit">Save settings</button></form>';
+  $('#setForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var fd = new FormData(ev.target), out = {};
+    fd.forEach(function(v, k){ out[k] = v; });
+    out.cash_enabled = ev.target.cash_enabled.checked ? 'Y' : 'N'; out.chat_enabled = ev.target.chat_enabled.checked ? 'Y' : 'N';
+    api('settingsSave', {settings: out}).then(function(s){ V.settings = s; toast('Settings saved'); renderNews(); }).catch(function(e){ toast(e.message); });
+  });
+}
+function editNews(n){
+  n = n || {type:'update', active:'Y', start_date: businessDate()};
+  openModal('<h2 id="mTitle">' + (n.id ? 'Edit announcement' : (n.type === 'closed' ? 'Schedule a shutdown' : 'Post announcement')) + '</h2><form id="newsForm" novalidate>' +
+    '<label class="field"><span>Type</span><select class="input" name="type">' + Object.keys(NTYPE).map(function(k){ return '<option value="' + k + '"' + (k === n.type ? ' selected' : '') + '>' + NTYPE[k][0] + '</option>'; }).join('') + '</select></label>' +
+    '<label class="field"><span>Title</span><input class="input" name="title" maxlength="100" value="' + esc(n.title || '') + '" placeholder="' + (n.type === 'closed' ? 'Closed on 25 December' : 'e.g. Paneer special today!') + '"></label>' +
+    '<label class="field"><span>Message</span><textarea class="input" name="message" maxlength="500">' + esc(n.message || '') + '</textarea></label>' +
+    '<div class="grid2"><label class="field"><span>Start date</span><input class="input" type="date" name="start_date" value="' + esc(n.start_date || '') + '"></label><label class="field"><span>End date <em>(optional)</em></span><input class="input" type="date" name="end_date" value="' + esc(n.end_date || '') + '"></label></div>' +
+    '<label class="switch"><input type="checkbox" name="active"' + (n.active === 'Y' ? ' checked' : '') + '><span class="track" aria-hidden="true"></span>Active (show to customers)</label>' +
+    '<p class="err" id="newsErr" hidden></p><button class="btn btn-p btn-lg btn-block" type="submit" style="margin-top:12px">Save</button></form>');
+  $('#newsForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var fd = new FormData(ev.target), out = {id: n.id || ''};
+    fd.forEach(function(v, k){ out[k] = v; }); out.active = ev.target.active.checked ? 'Y' : 'N';
+    api('newsSave', {news: out}).then(function(){ closeModal(); toast('Announcement saved'); viewNews(); }).catch(function(e){ $('#newsErr').textContent = e.message; $('#newsErr').hidden = false; });
+  });
+}
+
+/* ---------- FEEDBACK (owner) ---------- */
+function viewFeedback(){ api('feedbackList', {}).then(function(list){
+  var happy = list.filter(function(f){ return f.rating === 'happy'; }).length;
+  $('#main').innerHTML = '<h2>Feedback</h2><div class="stats" style="margin-bottom:14px"><div class="stat"><div class="l">😊 Loved it</div><div class="v">' + happy + '</div></div><div class="stat warn"><div class="l">😠 Not happy</div><div class="v">' + (list.length - happy) + '</div></div><div class="stat"><div class="l">Happy share</div><div class="v">' + (list.length ? Math.round(happy * 100 / list.length) : 0) + '%</div></div></div>' +
+    '<div class="fb">' + (list.length ? list.map(function(f){
+      return '<div class="card"><div class="face" aria-label="' + (f.rating === 'happy' ? 'Happy' : 'Angry') + '">' + (f.rating === 'happy' ? '😊' : '😠') + '</div><div class="grow"><div class="small muted">' + esc(f.date) + (f.item_name ? ' · ' + esc(f.item_name) : '') + '</div><div>' + (f.comment ? esc(f.comment) : '<span class="muted">No comment</span>') + '</div>' +
+        (f.photo_url ? '<a class="btn btn-o" style="margin-top:8px" href="' + esc(f.photo_url) + '" target="_blank" rel="noopener">📷 View photo</a>' : '') + '</div></div>';
+    }).join('') : '<div class="card muted">No feedback yet.</div>') + '</div><p class="small muted">Photos are private in your Google Drive folder "TIFR Canteen – Feedback Photos". Open them while signed in to the owner Google account.</p>';
+}).catch(fail); }
+
+/* ---------- STAFF ACCOUNTS (owner) ---------- */
+function viewUsers(){ api('usersList', {}).then(renderUsers).catch(fail); }
+function renderUsers(users){
+  $('#main').innerHTML = '<h2>Staff accounts</h2><div class="card" style="padding:4px 14px">' + users.map(function(u){
+    var me = u.username === sess.username;
+    return '<div class="list-row"><div class="thumb">' + (u.role === 'owner' ? '👑' : '🧑‍🍳') + '</div><div class="grow"><b>' + esc(u.name) + '</b>' + (me ? ' <span class="pill b-Booked">You</span>' : '') + '<div class="small muted">@' + esc(u.username) + ' · ' + esc(u.role) + '</div></div>' +
+      '<span class="pill ' + (u.active === 'Y' ? 'p-paid' : 'p-cancel') + '">' + (u.active === 'Y' ? 'Active' : 'Disabled') + '</span>' +
+      (me ? '' : '<button class="btn btn-o" type="button" data-uact="' + esc(u.username) + '" data-on="' + (u.active === 'Y' ? 'N' : 'Y') + '">' + (u.active === 'Y' ? 'Disable' : 'Enable') + '</button>') +
+      '<button class="btn btn-o" type="button" data-upw="' + esc(u.username) + '">Reset password</button></div>';
+  }).join('') + '</div>' +
+  '<h2 style="margin-top:24px">Add an account</h2><form class="card" id="userForm" novalidate><div class="grid2">' +
+  '<label class="field"><span>Username</span><input class="input" name="username" autocapitalize="none" spellcheck="false" placeholder="e.g. ramesh" required></label>' +
+  '<label class="field"><span>Full name</span><input class="input" name="name" placeholder="Ramesh Kumar"></label>' +
+  '<label class="field"><span>Role</span><select class="input" name="role"><option value="staff">Staff (orders &amp; cash)</option><option value="owner">Owner (full access)</option></select></label>' +
+  '<label class="field"><span>Temporary password <em>(8+ characters)</em></span><input class="input" name="password" type="text" autocomplete="new-password" required></label></div>' +
+  '<p class="err" id="uErr" hidden></p><button class="btn btn-p btn-lg" type="submit">Add account</button><p class="small muted">Share the password privately. They can change it with the 🔑 button after logging in.</p></form>';
+  $('#userForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var fd = new FormData(ev.target), u = {}; fd.forEach(function(v, k){ u[k] = v; });
+    api('userSave', {user: u}).then(function(list){ toast('Account added'); renderUsers(list); }).catch(function(e){ $('#uErr').textContent = e.message; $('#uErr').hidden = false; });
+  });
+}
+
+/* ---------- EXPORT (owner) ---------- */
+function viewExport(){
+  $('#main').innerHTML = '<h2>End-of-day export</h2><div class="card"><div class="row"><label class="field grow" style="margin:0"><span>Date</span><input class="input" type="date" id="exDate" value="' + businessDate() + '"></label></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn btn-b btn-lg" type="button" data-act="exLoad">Show totals</button><button class="btn btn-o btn-lg" type="button" data-act="exCsv">⬇️ Download CSV</button><button class="btn btn-o btn-lg" type="button" data-act="exDrive">📄 Save as Google Sheet</button></div><div id="exOut" class="gap"></div></div>' +
+    '<p class="small muted">The business day runs from 4:00 AM to 4:00 AM, so post-dinner orders after midnight count for the evening they started.</p>';
+}
+function exportRun(mode){
+  var date = $('#exDate').value, out = $('#exOut');
+  out.innerHTML = '<p><span class="spin"></span> Working…</p>';
+  api('exportDay', {date: date, saveToDrive: mode === 'drive'}).then(function(d){
+    var t = d.totals;
+    out.innerHTML = '<div class="stats" style="margin-top:12px"><div class="stat"><div class="l">Breakfast</div><div class="v">' + rs(t.byMeal.Breakfast) + '</div></div><div class="stat"><div class="l">Lunch</div><div class="v">' + rs(t.byMeal.Lunch) + '</div></div><div class="stat"><div class="l">Snacks</div><div class="v">' + rs(t.byMeal.Snacks) + '</div></div><div class="stat"><div class="l">Dinner</div><div class="v">' + rs(t.byMeal.Dinner) + '</div></div><div class="stat big"><div class="l">Grand total</div><div class="v">' + rs(t.grand) + '</div></div><div class="stat info"><div class="l">Cash not collected</div><div class="v">' + rs(t.cashToCollect) + '</div></div><div class="stat warn"><div class="l">UPI unverified</div><div class="v">' + rs(t.upiPending) + '</div></div><div class="stat"><div class="l">Orders</div><div class="v">' + t.count + '</div></div></div>' +
+      (d.sheetUrl ? '<p class="okmsg">✅ Saved to Drive: <a href="' + esc(d.sheetUrl) + '" target="_blank" rel="noopener">open the Google Sheet</a></p>' : '');
+    if (mode === 'csv') downloadCsv(d);
+  }).catch(function(e){ out.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+}
+function downloadCsv(d){
+  var cols = ['token','created_at','name','mobile','email','items','total_rs','meal_type','payment_method','upi_utr','payment_status','paid_at','confirmed_by','cash_received_by','booking_status','note'];
+  var cell = function(v){ v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  var rows = [cols.join(',')].concat(d.orders.slice().reverse().map(function(o){ return cols.map(function(c){ return cell(c === 'items' ? (o.items || []).map(function(i){ return i.qty + ' x ' + i.name + (i.size_label ? ' (' + i.size_label + ')' : ''); }).join('; ') : o[c]); }).join(','); }));
+  var t = d.totals;
+  rows.push('', 'Totals', 'Breakfast,' + t.byMeal.Breakfast, 'Lunch,' + t.byMeal.Lunch, 'Snacks,' + t.byMeal.Snacks, 'Dinner,' + t.byMeal.Dinner, 'Grand total (paid),' + t.grand, 'Cash still to collect,' + t.cashToCollect, 'UPI awaiting verification,' + t.upiPending);
+  var blob = new Blob(['﻿' + rows.join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'TIFR-canteen-' + d.date + '.csv';
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast('CSV downloaded. If nothing happened, use "Save as Google Sheet".');
+}
+
+/* ---------- modal / confirm / toast ---------- */
+var lastFocus = null;
+function openModal(html){
+  lastFocus = document.activeElement;
+  $('#modalBox').innerHTML = '<button class="x" type="button" data-act="closeModal" aria-label="Close">✕</button>' + html;
+  $('#modal').hidden = false;
+  var first = $('#modalBox input, #modalBox select, #modalBox textarea, #modalBox .btn'); if (first) first.focus();
+}
+function closeModal(){ if ($('#modal').hidden) return; $('#modal').hidden = true; if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+function confirmBox(title, text, okLabel, onOk){
+  openModal('<h2 id="mTitle">' + esc(title) + '</h2><p>' + esc(text) + '</p><div class="row"><button class="btn btn-o btn-lg grow" type="button" data-act="closeModal">Go back</button><button class="btn btn-p btn-lg grow" type="button" id="okBtn">' + esc(okLabel) + '</button></div>');
+  $('#okBtn').focus();
+  $('#okBtn').addEventListener('click', function(){ closeModal(); onOk(); });
+}
+function promptPassword(title, withOld, onOk){
+  openModal('<h2 id="mTitle">' + esc(title) + '</h2><form id="pwForm" novalidate>' + (withOld ? '<label class="field"><span>Current password</span><input class="input" type="password" name="old" autocomplete="current-password"></label>' : '') +
+    '<label class="field"><span>New password <em>(8+ characters)</em></span><input class="input" type="password" name="pw" autocomplete="new-password"></label><p class="err" id="pwErr" hidden></p><button class="btn btn-p btn-lg btn-block" type="submit">Save password</button></form>');
+  $('#pwForm').addEventListener('submit', function(ev){
+    ev.preventDefault(); var f = ev.target;
+    if (f.pw.value.length < 8) { $('#pwErr').textContent = 'Password must be at least 8 characters.'; $('#pwErr').hidden = false; return; }
+    onOk(f.pw.value, withOld ? f.old.value : null).then(function(){ closeModal(); toast('Password updated'); }).catch(function(e){ $('#pwErr').textContent = e.message; $('#pwErr').hidden = false; });
+  });
+}
+var tt; function toast(m){ var t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 3200); }
+function compressImage(file, maxDim, q){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){ var s = Math.min(1, maxDim / Math.max(img.width, img.height)); var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q)); };
+    img.onerror = function(){ rej(new Error('Could not read that image.')); }; img.src = url;
+  });
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button, [data-act]'); if (!t) return;
+  var d = t.dataset;
+  if (d.go) return go(d.go);
+  if (d.filter) { V.filter = d.filter; return renderOrders(); }
+  if (d.book) return setBooking(d.book, d.to);
+  if (d.cash) return recordCash(d.cash);
+  if (d.upi) return confirmUpi(d.upi, true);
+  if (d.upino) return confirmUpi(d.upino, false);
+  if (d.edit) return editItem(d.edit);
+  if (d.del) { var it = itemById(d.del); return confirmBox('Delete ' + (it ? it.name + ' (' + it.size_label + ')' : 'item') + '?', 'This removes it from the Menu sheet. To hide it just for today, switch off "Available" instead.', 'Delete', function(){ api('menuDelete', {item_id: d.del}).then(function(){ V.menu = V.menu.filter(function(m){ return m.item_id !== d.del; }); toast('Deleted'); renderMenu(); }).catch(function(er){ toast(er.message); }); }); }
+  if (d.nedit) return editNews(V.news.filter(function(n){ return n.id === d.nedit; })[0]);
+  if (d.ndel) return confirmBox('Delete this announcement?', 'Customers will no longer see it.', 'Delete', function(){ api('newsDelete', {id: d.ndel}).then(function(){ toast('Deleted'); viewNews(); }).catch(function(er){ toast(er.message); }); });
+  if (d.uact) return api('userSetActive', {username: d.uact, active: d.on}).then(function(l){ toast(d.on === 'Y' ? 'Account enabled' : 'Account disabled'); renderUsers(l); }).catch(function(er){ toast(er.message); });
+  if (d.upw) return promptPassword('Reset password for @' + d.upw, false, function(pw){ return api('userResetPassword', {username: d.upw, password: pw}); });
+  if (d.st) { V.stOpen = d.st === 'OPEN'; $all('[data-st]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.st === d.st)); }); var msg = $('#stMsg'); if (msg && /\b(open|closed)\b/i.test(msg.value)) msg.value = V.stOpen ? 'Canteen is OPEN today' : 'Canteen is CLOSED today'; return; }
+  switch (d.act) {
+    case 'logout': api('logout', {}).catch(function(){}); saveSess(null); return showLogin('You have logged out.');
+    case 'chpw': return promptPassword('Change my password', true, function(pw, old){ return api('changePassword', {old_password: old, new_password: pw}); });
+    case 'refresh': return loadOrders().then(renderOrders).catch(function(er){ toast(er.message); });
+    case 'closeModal': return closeModal();
+    case 'saveStatus': return api('setStatus', {canteen_status: V.stOpen ? 'OPEN' : 'CLOSED', banner_message: $('#stMsg').value}).then(function(){ toast('Status saved — customers will see it within a minute'); viewStatus(); }).catch(function(er){ toast(er.message); });
+    case 'addItem': return editItem(null);
+    case 'addNews': return editNews(null);
+    case 'addShutdown': return editNews({type:'closed', active:'Y', start_date: businessDate(), title:'Canteen closed', message:'The canteen will be closed on this day. Sorry for the trouble!'});
+    case 'exLoad': return exportRun('show');
+    case 'exCsv': return exportRun('csv');
+    case 'exDrive': return exportRun('drive');
+  }
+});
+document.addEventListener('change', function(e){
+  var d = e.target.dataset;
+  if (d.bookset) return setBooking(d.bookset, e.target.value);
+  if (d.avail) { var it = Object.assign({}, itemById(d.avail), {available: e.target.checked ? 'Y' : 'N'}); return saveItem(it, it.name + (it.available === 'Y' ? ' is available' : ' is hidden')).catch(function(er){ toast(er.message); e.target.checked = !e.target.checked; }); }
+  if (d.price) { var m = itemById(d.price); var v = Number(e.target.value); if (!m || !(v >= 0) || v === m.price_rs) return; return saveItem(Object.assign({}, m, {price_rs: v}), m.name + ' price → ' + rs(v)).catch(function(er){ toast(er.message); e.target.value = m.price_rs; }); }
+  if (d.nact) { var n = V.news.filter(function(x){ return x.id === d.nact; })[0]; return api('newsSave', {news: Object.assign({}, n, {active: e.target.checked ? 'Y' : 'N'})}).then(function(){ toast(e.target.checked ? 'Now showing' : 'Hidden'); n.active = e.target.checked ? 'Y' : 'N'; }).catch(function(er){ toast(er.message); }); }
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.price) e.target.blur();
+  if (e.key === 'Tab' && !$('#modal').hidden) {
+    var f = $all('button, input, select, textarea, a[href]', $('#modalBox')).filter(function(x){ return !x.disabled && x.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+$('#modal').addEventListener('click', function(e){ if (e.target.id === 'modal') closeModal(); });
+
+/* =====================================================================
+   DEMO MODE (only while API_URL is not set) — fake in-memory data
+   ===================================================================== */
+var DB = null;
+function demoInit(){
+  var today = businessDate();
+  var mk = function(id, cat, name, vn, size, price, avail){ return {item_id:id, category:cat, name:name, description:'', veg_nonveg:vn, size_label:size, price_rs:price, grams:0, ingredients:'', preparation:'', kcal:0, protein_g:0, carbs_g:0, fat_g:0, fibre_g:0, image_url:'', available:avail || 'Y', includes:''}; };
+  var it = function(n, q, p, s){ return {name:n, qty:q, line_total:q*p, size_label:s || ''}; };
+  var o = function(n, name, mob, items, meal, method, ps, bs, time, extra){ var tot = items.reduce(function(a, i){ return a + i.line_total; }, 0); return Object.assign({order_id:'o' + n, token:'TIFR-' + ('000' + n).slice(-4), date:today, name:name, mobile:mob, email:'', items:items, total_rs:tot, meal_type:meal, payment_method:method, upi_utr: method === 'UPI' ? '41234567890' + n : '', payment_status:ps, booking_status:bs, paid_at:'', confirmed_by:'', cash_received_by:'', note:'', created_at: today + ' ' + time + ':00'}, extra || {}); };
+  DB = {
+    menu: [mk('B03','Breakfast','Masala Dosa','Veg','1 plate',40), mk('B01a','Breakfast','Idli','Veg','2 pcs',20), mk('B01b','Breakfast','Idli','Veg','4 pcs',35), mk('L08','Lunch','Chicken Curry','Non-Veg','1 bowl',75), mk('L11','Lunch','Chicken Biryani','Non-Veg','1 plate',90, 'N'), mk('S01a','Snack','Samosa','Veg','1 pc',12), mk('V01','Beverage','Tea','Veg','1 cup (150 ml)',10), mk('T01','Thali','Veg Thali','Veg','1 thali',65), mk('T02','Thali','Non-Veg Thali','Non-Veg','1 thali',85)],
+    orders: [
+      o(1,'Asha Rao','9876543210',[it('Masala Dosa',1,40,'1 plate'), it('Filter Coffee',1,15)],'Breakfast','UPI','Paid','Delivered','08:12',{paid_at: today + ' 08:20:00', confirmed_by:'Owner (owner)'}),
+      o(2,'Vikram S','9123456780',[it('Idli',2,20,'2 pcs')],'Breakfast','CASH','Cash received','Delivered','08:40',{paid_at: today + ' 08:52:00', cash_received_by:'Lakshmi (staff)'}),
+      o(3,'Dr. Meera Iyer','9988776655',[it('Veg Thali',1,65)],'Lunch','UPI','Pending verification','Preparing','12:41',{email:'meera@example.org'}),
+      o(4,'Rahul P','9012345678',[it('Non-Veg Thali',1,85), it('Sweet Lassi',1,30)],'Lunch','CASH','Pay at counter','Ready','12:55',{note:'Less spicy please'}),
+      o(5,'Sana K','9345678901',[it('Chicken Biryani',1,90)],'Lunch','UPI','Pending verification','Booked','13:02'),
+      o(6,'Arjun M','9456789012',[it('Samosa',2,12,'1 pc'), it('Tea',2,10)],'Snacks','CASH','Pay at counter','Booked','16:45'),
+      o(7,'Kiran T','9567890123',[it('Paneer Roll',1,55)],'Dinner','CASH','Pay at counter','Cancelled','21:10')
+    ].reverse(),
+    news: [{id:'N1', title:'Welcome to the new canteen app! 🎉', message:'Order from your phone, pay by UPI or cash.', type:'update', start_date: today, end_date:'', active:'Y'}, {id:'N3', title:'Closed on 25 December', message:'Happy holidays!', type:'closed', start_date:'2026-12-25', end_date:'2026-12-25', active:'Y'}],
+    settings: {canteen_status:'OPEN', banner_message:'', cash_enabled:'Y', upi_id:'yourcanteen@upi', upi_payee_name:'TIFR Canteen', breakfast_time:'7:30 AM – 10:30 AM', lunch_time:'12:30 PM – 2:30 PM', snacks_time:'4:30 PM – 6:30 PM', dinner_time:'9:00 PM – 1:30 AM', beverages_time:'All day', chat_enabled:'Y'},
+    users: [{username:'owner', name:'Canteen Owner', role:'owner', active:'Y'}, {username:'lakshmi', name:'Lakshmi', role:'staff', active:'Y'}, {username:'staff', name:'Counter Staff', role:'staff', active:'Y'}],
+    feedback: [{id:'F1', date: today + ' 13:20:00', rating:'happy', comment:'The thali was delicious today!', item_name:'Veg Thali', photo_url:''}, {id:'F2', date: today + ' 09:05:00', rating:'angry', comment:'Dosa was a bit cold.', item_name:'Masala Dosa', photo_url:''}]
+  };
+}
+function demoTotals(list){
+  var t = {byMeal:{Breakfast:0, Lunch:0, Snacks:0, Dinner:0}, grand:0, cashCollected:0, upiPaid:0, cashToCollect:0, upiPending:0, count:0, cancelled:0, byBooking:{}};
+  list.forEach(function(o){ t.byBooking[o.booking_status] = (t.byBooking[o.booking_status] || 0) + 1; if (o.booking_status === 'Cancelled') { t.cancelled++; return; } t.count++;
+    if (o.payment_status === 'Paid' || o.payment_status === 'Cash received') { t.byMeal[o.meal_type] += o.total_rs; t.grand += o.total_rs; if (o.payment_status === 'Paid') t.upiPaid += o.total_rs; else t.cashCollected += o.total_rs; }
+    else if (o.payment_status === 'Pay at counter') t.cashToCollect += o.total_rs; else t.upiPending += o.total_rs; });
+  return t;
+}
+function demoApi(r){
+  return new Promise(function(res, rej){ setTimeout(function(){
+    try {
+      if (!DB) demoInit();
+      var now = new Date().toLocaleString('sv-SE', {timeZone: TZ});
+      var E = function(m, c){ var e = new Error(m); e.code = c; throw e; };
+      if (r.action === 'login') { var u = DB.users.filter(function(x){ return x.username === String(r.username).toLowerCase(); })[0]; if (!u) E('Demo: use "owner" or "staff".'); if (u.active !== 'Y') E('This account is disabled.'); return res({session:'demo', username:u.username, name:u.name, role:u.role}); }
+      if (!sess) E('Please log in again.', 'AUTH');
+      var me = DB.users.filter(function(x){ return x.username === sess.username; })[0] || {};
+      var ownerOnly = ['confirmUpi','menuList','menuSave','menuDelete','uploadImage','newsList','newsSave','newsDelete','settingsGet','settingsSave','usersList','userSave','userSetActive','userResetPassword','feedbackList','exportDay'];
+      if (ownerOnly.indexOf(r.action) >= 0 && me.role !== 'owner') E('Only the owner can do this.', 'FORBIDDEN');
+      var find = function(id){ return DB.orders.filter(function(o){ return o.order_id === id; })[0]; };
+      switch (r.action) {
+        case 'me': return res({username: me.username, name: me.name, role: me.role});
+        case 'logout': case 'changePassword': case 'userResetPassword': return res(true);
+        case 'todayOrders': case 'exportDay': return res({date: r.date || businessDate(), orders: DB.orders, totals: demoTotals(DB.orders), serverTime: now});
+        case 'updateBooking': var a = find(r.order_id); a.booking_status = r.status; return res(a);
+        case 'recordCash': var b = find(r.order_id); if (b.payment_status !== 'Pay at counter') E('This order is not waiting for cash.'); b.payment_status = 'Cash received'; b.paid_at = now; b.cash_received_by = me.name + ' (' + me.username + ')'; return res(b);
+        case 'confirmUpi': var c = find(r.order_id); if (r.received === false) { c.payment_status = 'Pay at counter'; c.confirmed_by = me.name + ' — UPI not found'; } else { c.payment_status = 'Paid'; c.paid_at = now; c.confirmed_by = me.name; } return res(c);
+        case 'bootstrap': var closed = DB.settings.canteen_status === 'CLOSED'; return res({status:{open: !closed, message: DB.settings.banner_message || (closed ? 'Canteen is CLOSED today' : 'Canteen is OPEN today')}});
+        case 'setStatus': DB.settings.canteen_status = r.canteen_status; DB.settings.banner_message = r.banner_message; return res(DB.settings);
+        case 'menuList': return res(DB.menu.slice());
+        case 'menuSave': var i = r.item; if (!i.item_id) i.item_id = 'X' + Date.now().toString().slice(-4); i.price_rs = Number(i.price_rs); var idx = DB.menu.findIndex(function(m){ return m.item_id === i.item_id; }); if (idx >= 0) DB.menu[idx] = Object.assign(DB.menu[idx], i); else DB.menu.push(i); return res(Object.assign({}, idx >= 0 ? DB.menu[idx] : i));
+        case 'menuDelete': DB.menu = DB.menu.filter(function(m){ return m.item_id !== r.item_id; }); return res(true);
+        case 'uploadImage': return res({url: r.data, shared: true});
+        case 'newsList': return res(DB.news.slice());
+        case 'newsSave': var n = r.news; if (!n.id) { n.id = 'N' + Date.now(); DB.news.unshift(n); } else DB.news = DB.news.map(function(x){ return x.id === n.id ? n : x; }); return res(n);
+        case 'newsDelete': DB.news = DB.news.filter(function(x){ return x.id !== r.id; }); return res(true);
+        case 'settingsGet': return res(DB.settings);
+        case 'settingsSave': Object.assign(DB.settings, r.settings); return res(DB.settings);
+        case 'usersList': return res(DB.users);
+        case 'userSave': if (DB.users.some(function(x){ return x.username === r.user.username; })) E('That username already exists.'); DB.users.push({username: r.user.username, name: r.user.name || r.user.username, role: r.user.role, active:'Y'}); return res(DB.users);
+        case 'userSetActive': DB.users.forEach(function(x){ if (x.username === r.username) x.active = r.active; }); return res(DB.users);
+        case 'feedbackList': return res(DB.feedback);
+      }
+      E('Not available in demo.');
+    } catch(e){ rej(e); }
+  }, 250); });
+}
+
+/* ---------- start ---------- */
+if (DEMO) $('#demoBar').hidden = false;
+if (sess && sess.session) { api('me', {}).then(function(u){ sess.role = u.role; sess.name = u.name; saveSess(sess); showApp(); }).catch(function(){ showLogin(); }); }
+else showLogin();
+</script>
+</body>
+</html>

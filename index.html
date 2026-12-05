@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F4C45">
+<meta name="description" content="Order food from the TIFR Hyderabad Canteen">
+<title>TIFR Canteen</title>
+<style>
+/* ============ TIFR Canteen — customer app ============ */
+:root{
+  --bg:#FBF5EC; --card:#FFFFFF; --ink:#2B2118; --muted:#6B5D4F; --line:#ECE1D2; --soft:#F5ECDF;
+  --brand:#0F4C45; --brand-2:#14695E; --brand-ink:#FFFFFF; --gold:#FFD9A8;
+  --cta:#C2410C; --cta-2:#9A3412; --cta-soft:#FFF1E6;
+  --veg:#14803A; --nonveg:#A33A12;
+  --ok-bg:#E5F5EA; --ok:#0B5D2A; --warn-bg:#FFF3D6; --warn:#7A4A00; --info-bg:#E6F0FB; --info:#174A85; --bad-bg:#FDE8E6; --bad:#8F1D12;
+  --radius:18px; --shadow:0 1px 2px rgba(60,40,20,.06),0 6px 18px rgba(60,40,20,.07);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);padding-bottom:calc(96px + var(--safe-b))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+a{color:var(--brand-2)}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* ---------- Hero header ---------- */
+.hero{color:var(--brand-ink);background:
+  radial-gradient(circle at 88% -10%,rgba(255,217,168,.35) 0,rgba(255,217,168,0) 42%),
+  radial-gradient(circle at -10% 110%,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 40%),
+  linear-gradient(160deg,#0C3F39 0%,#0F4C45 45%,#17705F 100%);
+  border-radius:0 0 28px 28px;padding:14px 0 22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.3px);background-size:18px 18px;pointer-events:none;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.18);overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain}
+.hero-actions{display:flex;gap:8px}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:14px}
+.chip-btn:hover{background:rgba(255,255,255,.18)}
+.chip-btn .count{background:var(--gold);color:#3B2205;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:inline-grid;place-items:center;padding:0 6px;font-weight:800}
+.hero h1{margin:18px 0 2px;font-size:clamp(26px,7vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.hero h1 span{color:var(--gold);display:block}
+.hero .date{margin:6px 0 14px;opacity:.92;font-size:15px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.status .dot{width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.6)}
+.status.open{background:var(--ok-bg);color:var(--ok)}
+.status.open .dot{animation:pulse 2s infinite}
+.status.closed{background:var(--bad-bg);color:var(--bad)}
+.status-reason{margin:8px 0 0;font-size:14px;opacity:.95}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(11,93,42,.18)}50%{box-shadow:0 0 0 7px rgba(11,93,42,.06)}}
+
+/* ---------- News strip ---------- */
+.news{margin:18px 0 4px}
+.news h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:700}
+.news-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.news-card{scroll-snap-align:start;flex:0 0 min(84%,320px);background:var(--card);border-radius:16px;padding:14px 14px 14px 16px;box-shadow:var(--shadow);border-left:6px solid var(--brand-2);position:relative}
+.news-card h3{margin:6px 0 4px;font-size:16px;line-height:1.3}
+.news-card p{margin:0;color:var(--muted);font-size:14px}
+.news-card .when{display:block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.t-offer{border-color:#E8822A}.t-offer .tag{background:#FFEBD6;color:#8A3B00}
+.t-update .tag{background:#DDF1EC;color:#0D5148}
+.t-notice{border-color:#2F6FB7}.t-notice .tag{background:var(--info-bg);color:var(--info)}
+.t-closed{border-color:#C0392B}.t-closed .tag{background:var(--bad-bg);color:var(--bad)}
+
+/* ---------- Tabs ---------- */
+.tabs-bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;margin-top:8px;border-bottom:1px solid transparent}
+.tabs-bar.stuck{border-bottom-color:var(--line);box-shadow:0 6px 12px -10px rgba(60,40,20,.25)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;white-space:nowrap;color:var(--ink)}
+.tab .e{font-size:20px;line-height:1}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 14px -6px rgba(15,76,69,.6)}
+.tab.thali-tab:not([aria-selected="true"]){border-color:#F2C79B;background:#FFF6EC}
+
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 12px}
+.panel-head h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.panel-head .sub{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.timing{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;color:#4D3F31}
+.switch{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;min-height:44px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:46px;height:28px;border-radius:999px;background:#D8CCBC;position:relative;transition:background .2s}
+.switch .track:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked + .track{background:var(--veg)}
+.switch input:checked + .track:after{transform:translateX(18px)}
+.switch input:focus-visible + .track{outline:3px solid #F59E0B;outline-offset:2px}
+
+/* ---------- Item cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:active{transform:scale(.985)}
+.media{position:relative;display:block;width:100%;padding:0;border:0;background:none;aspect-ratio:4/3;overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover}
+.ph{width:100%;height:100%;display:grid;place-items:center;font-size:46px;position:relative}
+.ph:after{content:"Photo coming soon";position:absolute;bottom:6px;right:8px;font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(43,33,24,.55)}
+.ph-Breakfast{background:linear-gradient(140deg,#FFF1D6,#FFD79A)}
+.ph-Lunch{background:linear-gradient(140deg,#FFE6D3,#FFBE92)}
+.ph-Snack{background:linear-gradient(140deg,#FDE9DC,#F7C2A2)}
+.ph-Dinner{background:linear-gradient(140deg,#E4E8FA,#BFC9F2)}
+.ph-Beverage{background:linear-gradient(140deg,#DDF3EC,#B1E1D3)}
+.ph-Thali{background:linear-gradient(140deg,#FFEFD9,#F6C88E)}
+.vmark{position:absolute;top:8px;left:8px;width:22px;height:22px;background:#fff;border:2px solid var(--veg);border-radius:4px;display:grid;place-items:center}
+.vmark:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--veg)}
+.vmark.nv{border-color:var(--nonveg)}
+.vmark.nv:after{border-radius:0;width:0;height:0;background:none;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--nonveg)}
+.vmark.inline{position:static;display:inline-grid;vertical-align:-4px;margin-right:6px}
+.card-body{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0;font-size:15.5px;line-height:1.3}
+.card h3 button{all:unset;cursor:pointer;display:block}
+.card h3 button:focus-visible{outline:3px solid #F59E0B;border-radius:4px}
+.meta{margin:3px 0 10px;color:var(--muted);font-size:13px}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.price{font-weight:800;font-size:16px}
+.price small{font-weight:600;color:var(--muted);font-size:12px}
+.add{min-height:40px;min-width:72px;padding:0 14px;border-radius:12px;border:1.5px solid var(--cta);background:var(--cta-soft);color:var(--cta-2);font-weight:800;font-size:14px}
+.add:hover{background:#FFE4CF}
+.stepper{display:inline-flex;align-items:center;background:var(--cta);border-radius:12px;color:#fff;min-height:40px}
+.stepper button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:20px;font-weight:800;border-radius:12px}
+.stepper button:hover{background:rgba(255,255,255,.14)}
+.stepper output{min-width:22px;text-align:center;font-weight:800}
+.stepper.lg{min-height:48px}.stepper.lg button{width:48px;height:48px}
+
+.empty{background:var(--card);border-radius:var(--radius);padding:28px 20px;text-align:center;color:var(--muted);box-shadow:var(--shadow)}
+.empty .big{font-size:40px;display:block;margin-bottom:6px}
+
+/* Skeleton */
+.sk{background:linear-gradient(90deg,#F1E7DA 0,#F8F1E8 40%,#F1E7DA 80%);background-size:300% 100%;animation:sh 1.3s infinite linear;border-radius:var(--radius)}
+.sk-card{height:230px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:-50% 0}}
+
+/* ---------- Thali ---------- */
+.thali{display:grid;gap:0;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px}
+@media (min-width:700px){.thali{grid-template-columns:1fr 1.1fr}}
+.thali .media{aspect-ratio:16/10}
+.thali .ph{font-size:72px}
+.thali-info{padding:16px 18px 18px}
+.thali-info h3{margin:0;font-size:22px}
+.thali-info .price{font-size:24px;color:var(--cta-2)}
+.thali-info p{margin:6px 0 10px;color:var(--muted)}
+.contents{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.contents li{background:var(--soft);border-radius:999px;padding:5px 11px;font-size:13.5px;font-weight:600}
+.contents li:before{content:"✓ ";color:var(--veg);font-weight:900}
+.sub-h{font-size:17px;margin:4px 0 4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.save-badge{display:inline-block;background:#FFEBD6;color:#8A3B00;border-radius:999px;font-weight:800;font-size:13px;padding:4px 10px;margin-left:6px}
+
+/* ---------- Buttons ---------- */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:14px;border:0;font-weight:800;font-size:16px;text-decoration:none}
+.btn-primary{background:var(--cta);color:#fff;box-shadow:0 8px 18px -10px rgba(194,65,12,.8)}
+.btn-primary:hover{background:var(--cta-2)}
+.btn-primary[disabled]{background:#C9B9A8;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--soft);color:var(--ink)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-block{width:100%}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .btn{flex:1}
+.link-btn{background:none;border:0;color:var(--brand-2);font-weight:700;text-decoration:underline;padding:8px 0;min-height:44px}
+
+/* ---------- Cart bar & FAB ---------- */
+.cart-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:30;max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 10px 8px 18px;border-radius:18px;border:0;background:var(--brand);color:#fff;box-shadow:0 14px 30px -12px rgba(15,76,69,.75);text-align:left;animation:up .25s ease-out}
+.cart-bar .l{font-size:14px;opacity:.95}
+.cart-bar .l strong{display:block;font-size:17px}
+.cart-bar .r{background:var(--gold);color:#3B2205;border-radius:12px;padding:10px 14px;font-weight:800}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.fab{position:fixed;right:16px;bottom:calc(16px + var(--safe-b));z-index:31;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 18px 0 14px;border-radius:999px;border:0;background:#fff;color:var(--brand);font-weight:800;box-shadow:0 10px 26px -8px rgba(43,33,24,.45)}
+.fab .e{font-size:24px}
+body.has-cart .fab{bottom:calc(84px + var(--safe-b))}
+
+/* ---------- Bottom sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(30,22,14,.5);animation:fade .2s}
+.sheet{position:relative;width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 18px calc(22px + var(--safe-b));animation:up .25s ease-out;overscroll-behavior:contain}
+@media (min-width:700px){.sheet-wrap{align-items:center}.sheet{border-radius:24px;max-height:88vh}}
+.sheet-handle{width:44px;height:5px;border-radius:9px;background:#D9CCBB;margin:4px auto 6px}
+.sheet-close{position:sticky;top:0;float:right;margin:-2px -6px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);font-size:20px;z-index:2}
+.sheet h2{margin:6px 0 12px;font-size:22px;letter-spacing:-.01em;padding-right:44px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.detail-media{border-radius:18px;overflow:hidden;aspect-ratio:16/9;margin:6px 0 14px;position:relative}
+.detail-media .ph{font-size:72px}
+.desc{color:var(--muted);margin:-6px 0 14px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;border:0;padding:0}
+.sizes legend{font-weight:800;font-size:14px;margin-bottom:6px;padding:0}
+.size-opt{position:relative}
+.size-opt input{position:absolute;opacity:0}
+.size-opt > span{display:flex;flex-direction:column;min-width:110px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.size-opt > span small{font-weight:800;color:var(--cta-2);font-size:15px}
+.size-opt input:checked + span{border-color:var(--cta);background:var(--cta-soft)}
+.size-opt input:focus-visible + span{outline:3px solid #F59E0B;outline-offset:2px}
+.nutri{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 14px}
+.nutri div{background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;box-shadow:0 1px 2px rgba(60,40,20,.06)}
+.nutri b{display:block;font-size:16px}
+.nutri span{font-size:11.5px;color:var(--muted);font-weight:600}
+.facts{margin:0 0 16px;display:grid;gap:10px}
+.facts div{background:var(--card);border-radius:14px;padding:10px 14px}
+.facts dt{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.facts dd{margin:2px 0 0}
+.add-row{display:flex;gap:12px;align-items:center;position:sticky;bottom:0;background:var(--bg);padding:12px 0 4px}
+.add-row .btn{flex:1}
+.note-small{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+
+/* cart */
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(60,40,20,.06)}
+.cart-line .n{font-weight:700}
+.cart-line .s{font-size:13px;color:var(--muted)}
+.cart-line .lt{font-weight:800;text-align:right}
+.cart-line .ctrl{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:800;padding:12px 2px;border-top:2px dashed var(--line);margin-top:6px}
+.total-row span:last-child{font-size:24px;color:var(--cta-2)}
+
+/* forms */
+.field{display:block;margin-bottom:14px}
+.field > span{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.field > span em{font-style:normal;font-weight:600;color:var(--muted)}
+.input{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:1.5px solid #D9CBB9;background:#fff;font-size:16px}
+.input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(20,105,94,.18)}
+textarea.input{min-height:84px;resize:vertical}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin:-6px 0 12px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14.5px;margin-bottom:10px}
+.check input{width:22px;height:22px;accent-color:var(--brand)}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px;border:0;padding:0}
+.pay-opts legend{font-weight:800;margin-bottom:8px;padding:0}
+.pay-opt{position:relative}
+.pay-opt input{position:absolute;opacity:0}
+.pay-opt > span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:800}
+.pay-opt > span .e{font-size:22px}
+.pay-opt > span small{font-weight:600;color:var(--muted);font-size:12.5px}
+.pay-opt input:checked + span{border-color:var(--brand-2);background:#EAF6F3}
+.pay-opt input:focus-visible + span{outline:3px solid #F59E0B;outline-offset:2px}
+.upi-box{background:#fff;border-radius:18px;padding:16px;margin:0 0 14px;border:1.5px solid #CFE6E0;text-align:center}
+.upi-amt{font-size:30px;font-weight:900;color:var(--brand);margin:2px 0 8px}
+.qr{display:inline-block;padding:10px;background:#fff;border-radius:14px;border:1px solid var(--line);min-width:120px;min-height:120px}
+.qr img,.qr canvas{display:block}
+.upi-id{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 6px;font-weight:700}
+.upi-id code{background:var(--soft);padding:6px 10px;border-radius:10px;font-size:15px}
+.steps{text-align:left;margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+.placeholder-note{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;margin:8px 0 0}
+
+/* token */
+.token-card{background:linear-gradient(160deg,#0C3F39,#14695E);color:#fff;border-radius:22px;padding:20px 18px;text-align:center;margin:6px 0 14px;position:relative;overflow:hidden}
+.token-card .lbl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}
+.token-no{white-space:nowrap;font-size:clamp(38px,12vw,64px);font-weight:900;letter-spacing:.04em;line-height:1.05;margin:4px 0 10px;color:var(--gold);font-variant-numeric:tabular-nums}
+.token-card .qr{border:0}
+.token-card p{margin:10px 0 0;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13.5px}
+.p-pending{background:var(--warn-bg);color:var(--warn)}
+.p-counter{background:var(--info-bg);color:var(--info)}
+.p-paid{background:var(--ok-bg);color:var(--ok)}
+.p-cancel{background:var(--bad-bg);color:var(--bad)}
+.track-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0;list-style:none;padding:0;counter-reset:s}
+.track-steps li{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);position:relative;padding-top:34px}
+.track-steps li:before{counter-increment:s;content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:#E6DACB;color:#5A4A3A;display:grid;place-items:center;font-weight:800}
+.track-steps li:after{content:"";position:absolute;top:13px;left:calc(50% + 16px);right:calc(-50% + 16px);height:3px;background:#E6DACB;border-radius:3px}
+.track-steps li:last-child:after{display:none}
+.track-steps li.done{color:var(--ok)}
+.track-steps li.done:before{content:"✓";background:var(--veg);color:#fff}
+.track-steps li.done:after{background:var(--veg)}
+.track-steps li.now:before{background:var(--cta);color:#fff;box-shadow:0 0 0 5px rgba(194,65,12,.18)}
+.track-steps li.now{color:var(--cta-2)}
+.summary{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.summary div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
+.summary .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-weight:800}
+
+.order-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:0;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(60,40,20,.06);text-align:left;min-height:64px}
+.order-row b{font-size:18px;letter-spacing:.02em}
+.order-row .s{font-size:13px;color:var(--muted)}
+
+/* feedback */
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px;border:0;padding:0}
+.faces legend{font-weight:800;margin-bottom:8px;padding:0}
+.face{position:relative}
+.face input{position:absolute;opacity:0}
+.face > span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;border-radius:18px;border:2px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
+.face > span .e{font-size:48px;line-height:1.1;transition:transform .15s}
+.face input:checked + span{border-color:var(--brand-2);background:#EAF6F3}
+.face input:checked + span .e{transform:scale(1.12)}
+.face.angry input:checked + span{border-color:#C0392B;background:var(--bad-bg)}
+.face input:focus-visible + span{outline:3px solid #F59E0B;outline-offset:2px}
+.photo-prev{margin:8px 0 0;max-height:180px;border-radius:12px;width:auto}
+.thanks{text-align:center;padding:20px 0}
+.thanks .e{font-size:64px;display:block;animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+
+/* chat */
+.chat{position:fixed;right:12px;left:12px;bottom:calc(12px + var(--safe-b));z-index:60;max-width:420px;margin-left:auto;height:min(76vh,620px);background:var(--bg);border-radius:22px;box-shadow:0 24px 50px -16px rgba(30,22,14,.55);display:flex;flex-direction:column;overflow:hidden;animation:up .22s ease-out}
+.chat-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:var(--brand);color:#fff}
+.chat-head .av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px}
+.chat-head h2{font-size:16px;margin:0;line-height:1.2}
+.chat-head small{opacity:.85;font-size:12px}
+.chat-head button{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:#fff;border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(60,40,20,.08)}
+.msg.me{background:var(--brand-2);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#B9A994;margin:0 2px;animation:bl 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}
+.sugg button{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid #CFE6E0;background:#fff;font-size:13.5px;font-weight:700;color:var(--brand)}
+.chat-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line);background:#fff}
+.chat-form input{flex:1;min-height:48px;border-radius:14px;border:1.5px solid #D9CBB9;padding:0 14px;font-size:16px}
+.chat-form button{width:52px;border-radius:14px;border:0;background:var(--cta);color:#fff;font-size:20px}
+.chat-note{font-size:11.5px;color:var(--muted);text-align:center;padding:0 12px 6px;margin:0}
+
+/* toast & footer */
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translateX(-50%);z-index:80;background:#2B2118;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);box-shadow:0 10px 24px -8px rgba(0,0,0,.4);animation:up .2s ease-out}
+footer{margin:28px 0 0;padding:20px 0;color:var(--muted);font-size:14px;text-align:center}
+footer .times{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:10px}
+.demo-flag{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px;margin-top:8px}
+.offline{background:var(--warn-bg);color:var(--warn);text-align:center;font-weight:700;font-size:14px;padding:8px 12px}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+<div id="offline" class="offline" role="status" hidden>You are offline. Showing the last saved menu.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <!-- ===== LOGO PLACEHOLDER: set LOGO_URL in the CONFIG section of the script below ===== -->
+      <div class="logo" id="logo"><span aria-hidden="true">TIFR</span><span class="sr">TIFR Hyderabad logo</span></div>
+      <div class="hero-actions">
+        <button class="chip-btn" type="button" data-action="orders"><span aria-hidden="true">🧾</span> My orders <span class="count" id="ordersCount" hidden></span></button>
+        <button class="chip-btn" type="button" data-action="feedback"><span aria-hidden="true">💬</span> Feedback</button>
+      </div>
+    </div>
+    <h1>Welcome to <span>TIFR Canteen</span></h1>
+    <p class="date" id="todayDate"></p>
+    <div id="status" class="status open" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="statusText">Canteen is OPEN today</span></div>
+    <p class="status-reason" id="statusReason" hidden></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="news" id="newsSection" aria-labelledby="newsTitle" hidden>
+    <h2 id="newsTitle">News &amp; offers</h2>
+    <div class="news-strip" id="newsStrip" tabindex="0" aria-label="News and offers, scroll sideways"></div>
+  </section>
+
+  <main id="menu">
+    <div class="tabs-bar" id="tabsBar">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Meals"></div>
+    </div>
+    <div class="panel-head" id="panelHead"></div>
+    <div id="panel" role="tabpanel" tabindex="-1"></div>
+  </main>
+
+  <footer>
+    <div class="times" id="footTimes"></div>
+    <div>Made with ❤️ for everyone at TIFR Hyderabad</div>
+    <div><a id="staffLink" href="#" target="_blank" rel="noopener" hidden>Staff login</a></div>
+    <div id="demoFlag" class="demo-flag" hidden>Demo mode — sample menu. Connect your Apps Script URL to go live.</div>
+  </footer>
+</div>
+
+<button id="cartBar" class="cart-bar" type="button" data-action="cart" hidden aria-live="polite">
+  <span class="l"><span id="cartCount">0 items</span><strong id="cartTotal">Rs 0.00</strong></span>
+  <span class="r">View cart →</span>
+</button>
+
+<button id="chatFab" class="fab" type="button" data-action="chat" aria-label="Ask the canteen helper"><span class="e" aria-hidden="true">🤖</span>Ask</button>
+
+<section id="chat" class="chat" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+  <div class="chat-head">
+    <div class="av" aria-hidden="true">🤖</div>
+    <div><h2 id="chatTitle">Canteen Helper</h2><small>Menu, prices, timings &amp; more</small></div>
+    <button type="button" data-action="chat-close" aria-label="Close chat">✕</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="sugg" id="sugg"></div>
+  <p class="chat-note">I'm an AI helper. For allergies or health questions, please check with a doctor.</p>
+  <form class="chat-form" id="chatForm">
+    <label for="chatInput" class="sr">Type your question</label>
+    <input id="chatInput" autocomplete="off" maxlength="500" placeholder="Ask about the menu…">
+    <button type="submit" aria-label="Send">➤</button>
+  </form>
+</section>
+
+<div id="sheet" class="sheet-wrap" hidden>
+  <div class="scrim" data-action="close"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheetBox">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" type="button" data-action="close" aria-label="Close">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- QR code generator (free, from cdnjs). The app still works without it. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+'use strict';
+/* =====================================================================
+   CONFIG — paste your values here
+   ===================================================================== */
+// <<< PLACEHOLDER: your Apps Script web app URL (Deploy > Web app > URL, ends with /exec).
+// Leave as is to run in DEMO mode with a sample menu.
+var API_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+// <<< PLACEHOLDER: link to your logo image (PNG/JPG/SVG). Empty = shows a "TIFR" badge.
+var LOGO_URL = '';
+// Optional: staff page link. Empty = API_URL + '?page=staff'.
+var STAFF_URL = '';
+// Set to true to hide the small "Staff login" link in the footer.
+var HIDE_STAFF_LINK = false;
+
+/* ===================================================================== */
+var TZ = 'Asia/Kolkata';
+var IN_GAS = !!(window.google && google.script && google.script.run);
+var DEMO = !IN_GAS && !/^https:\/\/script\.google\.com\//.test(API_URL);
+
+var TABS = [
+  {id:'Breakfast', label:'Breakfast', e:'☀️', cat:'Breakfast'},
+  {id:'Lunch', label:'Lunch', e:'🍛', cat:'Lunch'},
+  {id:'Snack', label:'Evening Snacks', e:'🥟', cat:'Snack'},
+  {id:'Dinner', label:'Dinner', e:'🌙', cat:'Dinner', sub:'Post-Dinner Menu'},
+  {id:'Beverage', label:'Beverages', e:'☕', cat:'Beverage', sub:'Always available'},
+  {id:'VegThali', label:'Veg Thali', e:'🥗', thali:'veg'},
+  {id:'NonVegThali', label:'Non-Veg Thali', e:'🍗', thali:'nonveg'}
+];
+var CAT_EMOJI = {Breakfast:'🍳', Lunch:'🍛', Snack:'🥟', Dinner:'🍜', Beverage:'☕', Thali:'🍱'};
+
+/* ---------- tiny helpers ---------- */
+function $(s, el){ return (el||document).querySelector(s); }
+function $all(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function rs(n){ return 'Rs ' + Number(n||0).toFixed(2); }
+function rsShort(n){ n = Number(n||0); return 'Rs ' + (n % 1 === 0 ? n : n.toFixed(2)); }
+function isNV(m){ return /non/i.test(m.veg_nonveg || ''); }
+function vmark(m, inline){ var nv = isNV(m); return '<span class="vmark ' + (nv?'nv ':'') + (inline?'inline':'') + '" role="img" aria-label="' + (nv?'Non-vegetarian':'Vegetarian') + '"></span>'; }
+function businessDate(){ var d = new Date(Date.now() - 4*3600*1000); return d.toLocaleDateString('en-CA', {timeZone: TZ}); }
+function istHour(){ var p = new Date().toLocaleTimeString('en-GB', {timeZone: TZ, hour12:false}).split(':'); return Number(p[0]) + Number(p[1])/60; }
+function fmtDay(s){ if(!s) return ''; var d = new Date(s + 'T12:00:00+05:30'); return d.toLocaleDateString('en-IN', {day:'numeric', month:'short', timeZone: TZ}); }
+function uid(){ return 'c' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
+
+var store = (function(){
+  var mem = {}, ls = null;
+  try { ls = window.localStorage; ls.setItem('_t','1'); ls.removeItem('_t'); } catch(e){ ls = null; }
+  return {
+    get: function(k, d){ try { var v = ls ? ls.getItem(k) : mem[k]; return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+    set: function(k, v){ var s = JSON.stringify(v); try { if (ls) ls.setItem(k, s); else mem[k] = s; } catch(e){ mem[k] = s; } }
+  };
+})();
+
+var S = {
+  data: null, tab: null, vegOnly: store.get('tifr_veg', false),
+  cart: store.get('tifr_cart_v1', {lines:[], note:''}),
+  orders: store.get('tifr_orders_v1', []),
+  chat: [], clientId: store.get('tifr_cid', null) || uid(), lastFocus: null, poll: null
+};
+store.set('tifr_cid', S.clientId);
+
+/* ---------- API ---------- */
+function api(action, data){
+  var req = Object.assign({action: action}, data || {});
+  if (DEMO) return demoApi(action, req);
+  var unwrap = function(j){ if (!j || j.ok === false) { var e = new Error((j && j.error) || 'Something went wrong.'); e.code = j && j.code; throw e; } return j.data; };
+  if (IN_GAS) return new Promise(function(res, rej){
+    google.script.run.withSuccessHandler(function(t){ try { res(unwrap(JSON.parse(t))); } catch(e){ rej(e); } })
+      .withFailureHandler(function(){ rej(new Error('Network problem. Please check your connection and try again.')); }).api(req);
+  });
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 35000);
+  return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(req), signal: ctrl ? ctrl.signal : undefined})
+    .then(function(r){ return r.json().catch(function(){ throw new Error('The canteen server gave an unexpected reply. Please try again.'); }); }, function(){ throw new Error(navigator.onLine === false ? 'You seem to be offline. Please check your internet.' : 'Could not reach the canteen server. Please try again.'); })
+    .then(unwrap)
+    .finally(function(){ clearTimeout(timer); });
+}
+
+/* ---------- boot ---------- */
+function init(){
+  $('#todayDate').textContent = new Date().toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone: TZ});
+  if (LOGO_URL) $('#logo').innerHTML = '<img src="' + esc(LOGO_URL) + '" alt="TIFR Hyderabad logo">';
+  var staff = STAFF_URL || (DEMO ? '' : (/^https:/.test(API_URL) ? API_URL + '?page=staff' : ''));
+  if (staff && !HIDE_STAFF_LINK) { $('#staffLink').href = staff; $('#staffLink').hidden = false; }
+  if (DEMO) $('#demoFlag').hidden = false;
+  S.tab = defaultTab();
+  var cached = store.get('tifr_boot_v2', null);
+  if (cached) { S.data = cached; renderAll(); } else renderSkeleton();
+  refresh(true);
+  setInterval(function(){ if (document.visibilityState === 'visible') refresh(false); }, 180000);
+  window.addEventListener('online', function(){ $('#offline').hidden = true; refresh(false); });
+  window.addEventListener('offline', function(){ $('#offline').hidden = false; });
+  bindEvents();
+  updateCartBar(); updateOrdersCount();
+  var sentinel = window.IntersectionObserver ? new IntersectionObserver(function(en){ $('#tabsBar').classList.toggle('stuck', !en[0].isIntersecting); }, {rootMargin:'-1px 0px 0px 0px'}) : null;
+  if (sentinel) { var s = document.createElement('div'); $('#tabsBar').before(s); sentinel.observe(s); }
+}
+
+function refresh(first){
+  return api('bootstrap').then(function(d){
+    S.data = d; store.set('tifr_boot_v2', d); renderAll(); pruneCart();
+  }).catch(function(e){
+    if (!S.data) $('#panel').innerHTML = '<div class="empty"><span class="big">📶</span><p><strong>We could not load the menu.</strong><br>' + esc(e.message) + '</p><button class="btn btn-brand" type="button" data-action="retry">Try again</button></div>';
+    else if (first) toast('Showing the saved menu — could not refresh right now.');
+  });
+}
+
+function defaultTab(){
+  var h = istHour();
+  if (h >= 4 && h < 11) return 'Breakfast';
+  if (h >= 11 && h < 16) return 'Lunch';
+  if (h >= 16 && h < 20.5) return 'Snack';
+  return 'Dinner';
+}
+
+/* ---------- render: header / news ---------- */
+function renderAll(){ renderStatus(); renderNews(); renderTabs(); renderPanel(); renderFooter(); }
+
+function renderStatus(){
+  var st = S.data.status || {open:true, message:'Canteen is OPEN today'};
+  var el = $('#status');
+  el.className = 'status ' + (st.open ? 'open' : 'closed');
+  $('#statusText').textContent = st.message || (st.open ? 'Canteen is OPEN today' : 'Canteen is CLOSED today');
+  $('#statusReason').hidden = !st.reason; $('#statusReason').textContent = st.reason || '';
+}
+
+function renderNews(){
+  var news = S.data.news || [];
+  $('#newsSection').hidden = !news.length;
+  var labels = {offer:'Offer', update:'Update', notice:'Notice', closed:'Closed'};
+  $('#newsStrip').innerHTML = news.map(function(n){
+    var when = n.start_date ? (n.end_date && n.end_date !== n.start_date ? fmtDay(n.start_date) + ' – ' + fmtDay(n.end_date) : fmtDay(n.start_date)) : (n.end_date ? 'Until ' + fmtDay(n.end_date) : '');
+    return '<article class="news-card t-' + esc(n.type) + '"><span class="tag">' + esc(labels[n.type] || 'News') + '</span><h3>' + esc(n.title) + '</h3><p>' + esc(n.message) + '</p>' + (when ? '<span class="when">📅 ' + esc(when) + '</span>' : '') + '</article>';
+  }).join('');
+}
+
+function renderFooter(){
+  var t = (S.data.settings && S.data.settings.timings) || {};
+  $('#footTimes').innerHTML = [['☀️ Breakfast', t.Breakfast], ['🍛 Lunch', t.Lunch], ['🥟 Snacks', t.Snack], ['🌙 Dinner', t.Dinner], ['☕ Beverages', t.Beverage]]
+    .filter(function(x){ return x[1]; }).map(function(x){ return '<span>' + x[0] + ': ' + esc(x[1]) + '</span>'; }).join('');
+}
+
+/* ---------- tabs ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML = TABS.map(function(t){
+    var sel = t.id === S.tab;
+    return '<button type="button" role="tab" class="tab' + (t.thali ? ' thali-tab' : '') + '" id="tab-' + t.id + '" aria-controls="panel" aria-selected="' + sel + '" tabindex="' + (sel ? 0 : -1) + '" data-tab="' + t.id + '"><span class="e" aria-hidden="true">' + t.e + '</span>' + esc(t.label) + '</button>';
+  }).join('');
+  $('#panel').setAttribute('aria-labelledby', 'tab-' + S.tab);
+}
+
+function selectTab(id, focus){
+  S.tab = id; renderTabs(); renderPanel();
+  var b = $('#tab-' + id); if (b) { if (focus) b.focus(); b.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); }
+}
+
+/* ---------- menu helpers ---------- */
+function menu(){ return (S.data && S.data.menu) || []; }
+function byId(id){ return menu().filter(function(m){ return m.item_id === id; })[0]; }
+function groupsFor(cat){
+  var map = {}, order = [];
+  menu().forEach(function(m){
+    if (m.category !== cat) return;
+    if (S.vegOnly && isNV(m)) return;
+    var k = m.name.toLowerCase();
+    if (!map[k]) { map[k] = []; order.push(k); }
+    map[k].push(m);
+  });
+  return order.map(function(k){ return map[k].sort(function(a,b){ return a.price_rs - b.price_rs; }); });
+}
+function sizesOf(m){ return menu().filter(function(x){ return x.category === m.category && x.name.toLowerCase() === m.name.toLowerCase(); }).sort(function(a,b){ return a.price_rs - b.price_rs; }); }
+
+function emojiFor(m){
+  var n = (m.name || '').toLowerCase();
+  var map = [[/thali/,'🍱'],[/\b(coffee|tea)\b/,'☕'],[/lassi|buttermilk|milk/,'🥛'],[/lemon|lime|juice|soda/,'🍋'],[/water/,'💧'],[/curd rice|fried rice|steamed rice/,'🍚'],[/biryani/,'🍛'],[/egg|omelette/,'🍳'],[/chicken/,'🍗'],[/paneer/,'🧀'],[/maggi|noodle/,'🍜'],[/sandwich/,'🥪'],[/roll/,'🌯'],[/samosa|puff|vada|pakoda|bajji/,'🥟'],[/dosa/,'🥞'],[/chapati|puri|paratha/,'🥙'],[/idli/,'🍚'],[/dal|sambar|curry|masala/,'🍲'],[/curd/,'🥛'],[/papad/,'🍘'],[/sweet/,'🍮'],[/poha|upma|pongal/,'🥣']];
+  for (var i = 0; i < map.length; i++) if (map[i][0].test(n)) return map[i][1];
+  return CAT_EMOJI[m.category] || '🍽️';
+}
+
+/* IMAGE PLACEHOLDER: shown when image_url in the Menu sheet is empty or fails to load. */
+function phHTML(m){ return '<div class="ph ph-' + esc(m.category) + '" role="img" aria-label="' + esc(m.name) + ' (photo coming soon)"><span aria-hidden="true">' + emojiFor(m) + '</span></div>'; }
+function imgHTML(m){
+  if (!m.image_url) return phHTML(m);
+  return '<img src="' + esc(m.image_url) + '" alt="Photo of ' + esc(m.name) + '" loading="lazy" decoding="async" width="400" height="300" data-ph="' + esc(m.item_id) + '">';
+}
+
+/* ---------- panel ---------- */
+function renderSkeleton(){
+  $('#panel').innerHTML = '<div class="grid" aria-hidden="true">' + new Array(7).join('<div class="sk sk-card"></div>') + '</div><p class="sr" role="status">Loading the menu…</p>';
+}
+
+function renderPanel(){
+  if (!S.data) return renderSkeleton();
+  var t = TABS.filter(function(x){ return x.id === S.tab; })[0] || TABS[0];
+  var timings = (S.data.settings && S.data.settings.timings) || {};
+  var timing = t.cat ? timings[t.cat] : timings.Lunch;
+  var head = '<div><h2>' + t.e + ' ' + esc(t.label) + (t.sub ? ' <span class="sub">' + esc(t.sub) + '</span>' : '') + '</h2></div>' +
+    '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + (timing ? '<span class="timing">🕐 ' + esc(timing) + '</span>' : '') +
+    (t.thali ? '' : '<label class="switch"><input type="checkbox" id="vegOnly"' + (S.vegOnly ? ' checked' : '') + '><span class="track" aria-hidden="true"></span>Veg only</label>') + '</div>';
+  $('#panelHead').innerHTML = head;
+  if (t.thali) return renderThali(t.thali);
+  var groups = groupsFor(t.cat);
+  if (!groups.length) {
+    $('#panel').innerHTML = '<div class="empty"><span class="big">🍽️</span><p><strong>' + (S.vegOnly ? 'No veg items here right now.' : 'Nothing on the ' + esc(t.label.toLowerCase()) + ' menu right now.') + '</strong><br>Please check another meal or come back later.</p></div>';
+    return;
+  }
+  $('#panel').innerHTML = '<div class="grid">' + groups.map(cardHTML).join('') + '</div>';
+}
+
+function cartQty(id){ var l = S.cart.lines.filter(function(x){ return x.item_id === id; })[0]; return l ? l.qty : 0; }
+
+function cardHTML(sizes){
+  var m = sizes[0], multi = sizes.length > 1;
+  var meta = multi ? sizes.map(function(s){ return s.size_label; }).join(' · ') : [m.size_label, m.grams ? m.grams + ' g' : ''].filter(Boolean).join(' · ');
+  var price = multi ? '<small>from</small> ' + rsShort(m.price_rs) : rsShort(m.price_rs);
+  var q = multi ? 0 : cartQty(m.item_id);
+  var action = q ? stepperHTML(m.item_id, q, m.name) :
+    '<button type="button" class="add" data-' + (multi ? 'open' : 'add') + '="' + esc(m.item_id) + '" aria-label="Add ' + esc(m.name) + (multi ? ', choose size' : '') + '">Add +</button>';
+  return '<article class="card"><button type="button" class="media" data-open="' + esc(m.item_id) + '" aria-label="See details of ' + esc(m.name) + '">' + imgHTML(m) + vmark(m) + '</button>' +
+    '<div class="card-body"><h3><button type="button" data-open="' + esc(m.item_id) + '">' + esc(m.name) + '</button></h3><p class="meta">' + esc(meta) + '</p>' +
+    '<div class="card-foot"><span class="price">' + price + '</span>' + action + '</div></div></article>';
+}
+
+function stepperHTML(id, q, name, lg){
+  return '<span class="stepper' + (lg ? ' lg' : '') + '" role="group" aria-label="Quantity of ' + esc(name) + '"><button type="button" data-dec="' + esc(id) + '" aria-label="Remove one">−</button><output aria-live="polite">' + q + '</output><button type="button" data-inc="' + esc(id) + '" aria-label="Add one more">+</button></span>';
+}
+
+function renderThali(kind){
+  var thalis = menu().filter(function(m){ return m.category === 'Thali' && (kind === 'veg' ? !isNV(m) : isNV(m)); });
+  if (!thalis.length) {
+    $('#panel').innerHTML = '<div class="empty"><span class="big">🍱</span><p><strong>The ' + (kind === 'veg' ? 'Veg' : 'Non-Veg') + ' Thali is not available right now.</strong><br>You can still order items one by one from the Lunch tab.</p></div>';
+    return;
+  }
+  $('#panel').innerHTML = thalis.map(function(t){
+    var contents = (t.ingredients || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    var inc = (t.includes || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    var incItems = inc.map(byId).filter(Boolean);
+    var sum = incItems.reduce(function(a, m){ return a + m.price_rs; }, 0);
+    var q = cartQty(t.item_id);
+    var save = incItems.length === inc.length && sum > t.price_rs ? '<span class="save-badge">Save ' + rsShort(sum - t.price_rs) + '</span>' : '';
+    return '<section class="thali" aria-labelledby="th-' + esc(t.item_id) + '"><button type="button" class="media" data-open="' + esc(t.item_id) + '" aria-label="See details of ' + esc(t.name) + '">' + imgHTML(t) + vmark(t) + '</button>' +
+      '<div class="thali-info"><h3 id="th-' + esc(t.item_id) + '">' + esc(t.name) + '</h3><span class="price">' + rsShort(t.price_rs) + '</span>' + save +
+      '<p>' + esc(t.description) + '</p><ul class="contents" aria-label="What is in the thali">' + contents.map(function(c){ return '<li>' + esc(c.charAt(0).toUpperCase() + c.slice(1)) + '</li>'; }).join('') + '</ul>' +
+      '<div class="btn-row">' + (q ? stepperHTML(t.item_id, q, t.name, true) : '<button type="button" class="btn btn-primary" data-add="' + esc(t.item_id) + '">Add thali · ' + rsShort(t.price_rs) + '</button>') +
+      '<button type="button" class="btn btn-ghost" data-open="' + esc(t.item_id) + '">Details</button></div></div></section>' +
+      (incItems.length ? '<h3 class="sub-h">Or pick items one by one</h3><p class="hint">Want just a few things from the ' + esc(t.name) + '? Add them separately.' + (sum ? ' (All items separately: ' + rsShort(sum) + ')' : '') + '</p><div class="grid">' + incItems.map(function(m){ return cardHTML([m]); }).join('') + '</div>' : '');
+  }).join('<div style="height:20px"></div>');
+}
+
+/* ---------- cart ---------- */
+function saveCart(){ store.set('tifr_cart_v1', S.cart); updateCartBar(); }
+function cartTotal(){ return Math.round(S.cart.lines.reduce(function(a, l){ var m = byId(l.item_id); return a + (m ? m.price_rs : l.price) * l.qty; }, 0) * 100) / 100; }
+function cartCount(){ return S.cart.lines.reduce(function(a, l){ return a + l.qty; }, 0); }
+function addToCart(id, qty){
+  var m = byId(id); if (!m) return toast('Sorry, that item is not available now.');
+  var l = S.cart.lines.filter(function(x){ return x.item_id === id; })[0];
+  if (l) l.qty = Math.min(20, l.qty + (qty || 1));
+  else S.cart.lines.push({item_id: id, qty: Math.min(20, qty || 1), name: m.name, size_label: m.size_label, price: m.price_rs, category: m.category});
+  saveCart();
+}
+function changeQty(id, delta){
+  var l = S.cart.lines.filter(function(x){ return x.item_id === id; })[0]; if (!l) return;
+  l.qty = Math.max(0, Math.min(20, l.qty + delta));
+  if (!l.qty) S.cart.lines = S.cart.lines.filter(function(x){ return x !== l; });
+  saveCart();
+}
+function pruneCart(){
+  var removed = [];
+  S.cart.lines = S.cart.lines.filter(function(l){ var ok = !!byId(l.item_id); if (!ok) removed.push(l.name); return ok; });
+  if (removed.length) { saveCart(); toast('Removed (not available now): ' + removed.join(', ')); }
+}
+function updateCartBar(){
+  var n = cartCount();
+  $('#cartBar').hidden = !n; document.body.classList.toggle('has-cart', !!n);
+  $('#cartCount').textContent = n + (n === 1 ? ' item' : ' items');
+  $('#cartTotal').textContent = rs(cartTotal());
+}
+
+/* ---------- sheet (dialog) ---------- */
+function openSheet(html, onOpen){
+  S.lastFocus = document.activeElement;
+  $('#sheetBody').innerHTML = html;
+  $('#sheet').hidden = false; document.body.style.overflow = 'hidden';
+  $('#sheetBox').scrollTop = 0;
+  var h = $('#sheetBody h2'); if (h) { h.id = 'sheetTitle'; h.setAttribute('tabindex', '-1'); h.focus(); }
+  if (onOpen) onOpen();
+}
+function closeSheet(){
+  if ($('#sheet').hidden) return;
+  $('#sheet').hidden = true; document.body.style.overflow = '';
+  stopPoll();
+  if (S.lastFocus && S.lastFocus.focus && document.contains(S.lastFocus)) S.lastFocus.focus();
+}
+function sheetOpen(){ return !$('#sheet').hidden; }
+
+/* item details */
+function openItem(id){
+  var base = byId(id); if (!base) return;
+  var sizes = base.category === 'Thali' ? [base] : sizesOf(base);
+  var sel = { id: id, qty: 1 };
+  var draw = function(){
+    var m = byId(sel.id);
+    var html = '<h2>' + vmark(m, true) + esc(m.name) + '</h2>' +
+      '<div class="detail-media">' + imgHTML(m) + '</div>' +
+      (m.description ? '<p class="desc">' + esc(m.description) + '</p>' : '') +
+      (sizes.length > 1 ? '<fieldset class="sizes"><legend>Choose a size</legend>' + sizes.map(function(s){
+        return '<label class="size-opt"><input type="radio" name="size" value="' + esc(s.item_id) + '"' + (s.item_id === sel.id ? ' checked' : '') + '><span>' + esc(s.size_label || 'Regular') + '<small>' + rsShort(s.price_rs) + '</small></span></label>';
+      }).join('') + '</fieldset>' : '') +
+      '<p class="note-small">Nutrition per portion' + (m.size_label ? ' (' + esc(m.size_label) + ')' : '') + ' — approximate values</p>' +
+      '<div class="nutri"><div><b>' + m.kcal + '</b><span>kcal</span></div><div><b>' + m.protein_g + 'g</b><span>Protein</span></div><div><b>' + m.carbs_g + 'g</b><span>Carbs</span></div><div><b>' + m.fat_g + 'g</b><span>Fat</span></div><div><b>' + m.fibre_g + 'g</b><span>Fibre</span></div></div>' +
+      '<dl class="facts">' +
+        '<div><dt>Type</dt><dd>' + (isNV(m) ? 'Non-vegetarian' : 'Vegetarian') + '</dd></div>' +
+        (m.grams ? '<div><dt>Weight</dt><dd>' + m.grams + ' g' + (m.size_label ? ' · ' + esc(m.size_label) : '') + '</dd></div>' : '') +
+        (m.ingredients ? '<div><dt>Major ingredients</dt><dd>' + esc(m.ingredients) + '</dd></div>' : '') +
+        (m.preparation ? '<div><dt>How it is made</dt><dd>' + esc(m.preparation) + '</dd></div>' : '') +
+      '</dl>' +
+      '<p class="note-small">Allergies or health concerns? Please check with a doctor and ask our counter staff about ingredients.</p>' +
+      '<div class="add-row">' + stepperHTML('__sel', sel.qty, m.name, true) + '<button type="button" class="btn btn-primary" id="addSel">Add · ' + rs(m.price_rs * sel.qty) + '</button></div>';
+    var keepScroll = $('#sheetBox').scrollTop;
+    if (sheetOpen()) { $('#sheetBody').innerHTML = html; $('#sheetBox').scrollTop = keepScroll; $('#sheetBody h2').id = 'sheetTitle'; }
+    else openSheet(html);
+    $all('input[name=size]').forEach(function(r){ r.addEventListener('change', function(){ sel.id = r.value; draw(); var x = $('input[name=size]:checked'); if (x) x.focus(); }); });
+    $('#addSel').addEventListener('click', function(){ addToCart(sel.id, sel.qty); toast('Added ' + sel.qty + ' × ' + m.name + (m.size_label ? ' (' + m.size_label + ')' : '') + ' 🎉'); closeSheet(); renderPanel(); });
+    var st = $('#sheetBody .stepper');
+    st.querySelector('[data-dec]').onclick = function(e){ e.stopPropagation(); sel.qty = Math.max(1, sel.qty - 1); draw(); };
+    st.querySelector('[data-inc]').onclick = function(e){ e.stopPropagation(); sel.qty = Math.min(20, sel.qty + 1); draw(); };
+  };
+  draw();
+}
+
+/* cart view */
+function openCart(){
+  if (!S.cart.lines.length) {
+    return openSheet('<h2>Your cart</h2><div class="empty"><span class="big">🛒</span><p>Your cart is empty. Add something tasty!</p></div>');
+  }
+  var open = S.data && S.data.status && S.data.status.open;
+  var html = '<h2>Your cart</h2>' + S.cart.lines.map(function(l){
+    var m = byId(l.item_id) || l; var price = m.price_rs != null ? m.price_rs : l.price;
+    return '<div class="cart-line"><div><div class="n">' + vmark(m, true) + esc(m.name) + '</div><div class="s">' + esc(m.size_label || '') + ' · ' + rs(price) + ' each</div></div><div class="lt">' + rs(price * l.qty) + '</div>' +
+      '<div class="ctrl" style="grid-column:1/-1">' + stepperHTML(l.item_id, l.qty, m.name) + '<button type="button" class="icon-btn" data-remove="' + esc(l.item_id) + '" aria-label="Remove ' + esc(m.name) + ' from cart">🗑️</button></div></div>';
+  }).join('') +
+    '<label class="field"><span>Note for the kitchen <em>(optional)</em></span><textarea class="input" id="cartNote" maxlength="200" placeholder="e.g. less spicy, no onion">' + esc(S.cart.note || '') + '</textarea></label>' +
+    '<div class="total-row"><span>Total</span><span>' + rs(cartTotal()) + '</span></div>' +
+    (open ? '' : '<p class="err" role="alert">' + esc((S.data.status && S.data.status.message) || 'The canteen is closed right now.') + ' Ordering is paused.</p>') +
+    '<button type="button" class="btn btn-primary btn-block" data-action="checkout"' + (open ? '' : ' disabled') + '>Checkout →</button>' +
+    '<button type="button" class="link-btn" data-action="clear-cart">Clear cart</button>';
+  var scroll = sheetOpen() ? $('#sheetBox').scrollTop : 0;
+  if (sheetOpen()) { $('#sheetBody').innerHTML = html; $('#sheetBox').scrollTop = scroll; } else openSheet(html);
+  $('#cartNote').addEventListener('input', function(e){ S.cart.note = e.target.value; saveCart(); });
+}
+
+/* checkout */
+function openCheckout(){
+  var me = store.get('tifr_me', {name:'', mobile:'', email:'', remember:true});
+  var cashOk = !S.data.settings || S.data.settings.cash_enabled !== 'N';
+  var html = '<h2>Checkout</h2>' +
+    '<div class="summary">' + S.cart.lines.map(function(l){ var m = byId(l.item_id) || l; return '<div><span>' + l.qty + ' × ' + esc(m.name) + (m.size_label ? ' <small>(' + esc(m.size_label) + ')</small>' : '') + '</span><span>' + rs((m.price_rs != null ? m.price_rs : l.price) * l.qty) + '</span></div>'; }).join('') +
+    '<div class="tot"><span>Total</span><span>' + rs(cartTotal()) + '</span></div></div>' +
+    '<form id="coForm" novalidate>' +
+    '<label class="field"><span>Your name</span><input class="input" id="coName" autocomplete="name" maxlength="60" required value="' + esc(me.name) + '"></label>' +
+    '<label class="field"><span>Mobile number</span><input class="input" id="coMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10-digit number" required value="' + esc(me.mobile) + '"></label>' +
+    '<label class="field"><span>Email <em>(optional)</em></span><input class="input" id="coEmail" type="email" autocomplete="email" maxlength="100" value="' + esc(me.email) + '"></label>' +
+    '<label class="check"><input type="checkbox" id="coRemember"' + (me.remember !== false ? ' checked' : '') + '> Remember my details on this phone</label>' +
+    '<fieldset class="pay-opts"><legend>How would you like to pay?</legend>' +
+      '<label class="pay-opt"><input type="radio" name="pay" value="UPI"><span><span class="e" aria-hidden="true">📱</span>UPI<small>Pay now, enter UTR</small></span></label>' +
+      (cashOk ? '<label class="pay-opt"><input type="radio" name="pay" value="CASH"><span><span class="e" aria-hidden="true">💵</span>Cash<small>Pay at the counter</small></span></label>' : '<p class="note-small" style="grid-column:2">Cash is paused right now.</p>') +
+    '</fieldset><div id="upiArea"></div><p class="err" id="coErr" role="alert" hidden></p>' +
+    '<button type="submit" class="btn btn-primary btn-block" id="coSubmit">Place order</button></form>';
+  openSheet(html);
+  $all('input[name=pay]').forEach(function(r){ r.addEventListener('change', onPayChange); });
+  $('#coForm').addEventListener('submit', submitOrder);
+}
+
+var quoted = null;
+function onPayChange(){
+  var v = ($('input[name=pay]:checked') || {}).value;
+  var area = $('#upiArea');
+  if (v !== 'UPI') { area.innerHTML = ''; return; }
+  area.innerHTML = '<div class="upi-box"><p>Checking today\'s prices…</p></div>';
+  api('quote', {items: S.cart.lines.map(function(l){ return {item_id: l.item_id, qty: l.qty, name: l.name}; })}).then(function(q){
+    if (q.problems && q.problems.length) { area.innerHTML = '<p class="err">' + esc(q.problems.join(' ')) + '</p>'; return; }
+    quoted = q.total;
+    var s = S.data.settings || {};
+    var upi = s.upi_id || '';
+    var link = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(s.upi_payee_name || 'TIFR Canteen') + '&am=' + q.total.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('TIFR Canteen order');
+    var isPlaceholder = !upi || /yourcanteen@upi/i.test(upi);
+    area.innerHTML = '<div class="upi-box"><div>Please pay exactly</div><div class="upi-amt">' + rs(q.total) + '</div>' +
+      '<div class="qr" id="upiQr" aria-label="UPI QR code for ' + rs(q.total) + '" role="img"></div>' +
+      '<div class="upi-id">UPI ID: <code id="upiIdText">' + esc(upi) + '</code><button type="button" class="link-btn" data-copy="' + esc(upi) + '">Copy</button></div>' +
+      '<a class="btn btn-brand" href="' + esc(link) + '" target="_top">Open my UPI app</a>' +
+      (isPlaceholder ? '<p class="placeholder-note">⚠️ PLACEHOLDER UPI ID — the owner must set the real UPI ID in the Settings sheet.</p>' : '') +
+      '<ol class="steps"><li>Scan the QR or tap "Open my UPI app" and pay ' + rs(q.total) + '.</li><li>Find the 12-digit UTR / UPI Ref No. in your payment details.</li><li>Type it below and place your order.</li></ol></div>' +
+      '<label class="field"><span>UPI transaction ID (UTR)</span><input class="input" id="coUtr" inputmode="numeric" maxlength="12" placeholder="12 digits, e.g. 412345678901" autocomplete="off"></label>';
+    drawQR($('#upiQr'), link, 180);
+  }).catch(function(e){ area.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+}
+
+function drawQR(el, text, size){
+  var tries = 0;
+  (function go(){
+    if (window.QRCode) { el.innerHTML = ''; new QRCode(el, {text: text, width: size, height: size, colorDark:'#1d1712', colorLight:'#ffffff', correctLevel: QRCode.CorrectLevel.M}); return; }
+    if (++tries < 25) return setTimeout(go, 200);
+    el.innerHTML = '<p class="note-small" style="margin:40px 8px">QR could not load on this network. Please use the UPI ID instead.</p>';
+  })();
+}
+
+function submitOrder(ev){
+  ev.preventDefault();
+  var err = $('#coErr'); err.hidden = true;
+  var name = $('#coName').value.trim(), mobile = $('#coMobile').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''), email = $('#coEmail').value.trim();
+  var pay = ($('input[name=pay]:checked') || {}).value;
+  var utr = $('#coUtr') ? $('#coUtr').value.replace(/\s/g, '') : '';
+  var fail = function(msg, el){ err.textContent = msg; err.hidden = false; if (el) el.focus(); };
+  if (name.length < 2) return fail('Please enter your name.', $('#coName'));
+  if (!/^[6-9]\d{9}$/.test(mobile)) return fail('Please enter a valid 10-digit mobile number.', $('#coMobile'));
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please check your email address.', $('#coEmail'));
+  if (!pay) return fail('Please choose UPI or Cash.', $('input[name=pay]'));
+  if (pay === 'UPI' && !/^\d{12}$/.test(utr)) return fail('Please enter the 12-digit UTR from your UPI app.', $('#coUtr'));
+  var remember = $('#coRemember').checked;
+  store.set('tifr_me', remember ? {name: name, mobile: mobile, email: email, remember: true} : {name:'', mobile:'', email:'', remember:false});
+  var btn = $('#coSubmit'); btn.disabled = true; btn.textContent = 'Placing your order…';
+  api('placeOrder', {
+    name: name, mobile: mobile, email: email, payment_method: pay, upi_utr: utr, note: S.cart.note || '',
+    client_total: pay === 'UPI' && quoted ? quoted : cartTotal(),
+    items: S.cart.lines.map(function(l){ return {item_id: l.item_id, qty: l.qty, name: l.name}; })
+  }).then(function(o){
+    S.orders.unshift(o); S.orders = S.orders.slice(0, 30); store.set('tifr_orders_v1', S.orders);
+    S.cart = {lines: [], note: ''}; saveCart(); updateOrdersCount(); renderPanel();
+    openToken(o.order_id, true);
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = 'Place order';
+    fail(e.message);
+    if (e.code === 'CART_CHANGED') refresh(false);
+  });
+}
+
+/* token view */
+var PAY_CLASS = {'Pending verification':'p-pending', 'Pay at counter':'p-counter', 'Paid':'p-paid', 'Cash received':'p-paid'};
+function openToken(orderId, fresh){
+  var o = S.orders.filter(function(x){ return x.order_id === orderId; })[0]; if (!o) return;
+  var steps = ['Booked', 'Preparing', 'Ready', 'Delivered'];
+  var idx = steps.indexOf(o.booking_status);
+  var html = '<h2>' + (fresh ? 'Order placed! 🎉' : 'Your token') + '</h2>' +
+    '<div class="token-card"><div class="lbl">Token number</div><div class="token-no" aria-label="Token ' + esc(o.token.split('').join(' ')) + '">' + esc(o.token) + '</div>' +
+    '<div class="qr" id="tokQr" role="img" aria-label="QR code of token ' + esc(o.token) + '"></div>' +
+    '<p>Show this screen at the counter 👋</p></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:6px">' +
+      '<span class="pill ' + (PAY_CLASS[o.payment_status] || 'p-pending') + '">💳 ' + esc(o.payment_status) + '</span>' +
+      (o.booking_status === 'Cancelled' ? '<span class="pill p-cancel">✖ Cancelled</span>' : '') + '</div>' +
+    (o.booking_status === 'Cancelled' ? '<p class="err" style="text-align:center">This order was cancelled. Please speak to the counter.</p>' :
+      '<ol class="track-steps" aria-label="Order progress">' + steps.map(function(s, i){ return '<li class="' + (i < idx || (i === idx && i === 3) ? 'done' : (i === idx ? 'now' : '')) + '"' + (i === idx ? ' aria-current="step"' : '') + '>' + s + '</li>'; }).join('') + '</ol>') +
+    '<div class="summary">' + (o.items || []).map(function(i){ return '<div><span>' + i.qty + ' × ' + esc(i.name) + (i.size_label ? ' <small>(' + esc(i.size_label) + ')</small>' : '') + '</span><span>' + rs(i.line_total) + '</span></div>'; }).join('') +
+      '<div class="tot"><span>Total · ' + esc(o.payment_method === 'UPI' ? 'UPI' : 'Cash') + '</span><span>' + rs(o.total_rs) + '</span></div></div>' +
+    (o.payment_status === 'Pending verification' ? '<p class="note-small">We will mark your UPI payment as Paid once it is checked. You can still collect your food with this token.</p>' : '') +
+    (o.payment_status === 'Pay at counter' ? '<p class="note-small">Please pay ' + rs(o.total_rs) + ' in cash at the counter when you collect your food.</p>' : '') +
+    '<div class="btn-row"><button type="button" class="btn btn-ghost" data-action="feedback">Give feedback</button><button type="button" class="btn btn-brand" data-action="close">Done</button></div>';
+  if (sheetOpen()) { $('#sheetBody').innerHTML = html; $('#sheetBody h2').id = 'sheetTitle'; } else openSheet(html);
+  drawQR($('#tokQr'), o.token + ' | ' + o.date, 140);
+  startPoll([o.order_id], function(){ var again = S.orders.filter(function(x){ return x.order_id === orderId; })[0]; if (again && sheetOpen() && $('#tokQr')) openToken(orderId, false); });
+}
+
+function startPoll(ids, onChange){
+  stopPoll();
+  S.poll = setInterval(function(){ if (document.visibilityState === 'visible') syncOrders(ids).then(function(changed){ if (changed) onChange(); }); }, 20000);
+}
+function stopPoll(){ if (S.poll) clearInterval(S.poll); S.poll = null; }
+
+function syncOrders(ids){
+  if (!ids.length) return Promise.resolve(false);
+  return api('orderStatus', {order_ids: ids}).then(function(list){
+    var changed = false;
+    list.forEach(function(u){ S.orders.forEach(function(o){ if (o.order_id === u.order_id && (o.payment_status !== u.payment_status || o.booking_status !== u.booking_status)) { o.payment_status = u.payment_status; o.booking_status = u.booking_status; changed = true; } }); });
+    if (changed) store.set('tifr_orders_v1', S.orders);
+    return changed;
+  }).catch(function(){ return false; });
+}
+
+function recentOrders(){ var cut = new Date(Date.now() - 3*86400000).toLocaleDateString('en-CA', {timeZone: TZ}); return S.orders.filter(function(o){ return o.date >= cut; }); }
+function updateOrdersCount(){ var today = businessDate(); var n = S.orders.filter(function(o){ return o.date === today && o.booking_status !== 'Delivered' && o.booking_status !== 'Cancelled'; }).length; $('#ordersCount').hidden = !n; $('#ordersCount').textContent = n; }
+
+function openOrders(){
+  var list = recentOrders();
+  var draw = function(){
+    var html = '<h2>My orders</h2>' + (list.length ? list.map(function(o){
+      return '<button type="button" class="order-row" data-token="' + esc(o.order_id) + '"><span><b>' + esc(o.token) + '</b><br><span class="s">' + esc(fmtDay(o.date)) + ' · ' + rs(o.total_rs) + ' · ' + esc(o.booking_status) + '</span></span><span class="pill ' + (o.booking_status === 'Cancelled' ? 'p-cancel' : (PAY_CLASS[o.payment_status] || 'p-pending')) + '">' + esc(o.booking_status === 'Cancelled' ? 'Cancelled' : o.payment_status) + '</span></button>';
+    }).join('') + '<p class="note-small">Orders are saved on this phone only.</p>' : '<div class="empty"><span class="big">🧾</span><p>No recent orders on this phone yet.</p></div>');
+    if (sheetOpen()) $('#sheetBody').innerHTML = html, $('#sheetBody h2').id = 'sheetTitle'; else openSheet(html);
+  };
+  draw();
+  syncOrders(list.map(function(o){ return o.order_id; })).then(function(c){ if (c && sheetOpen() && $('.order-row')) { draw(); updateOrdersCount(); } });
+}
+
+/* feedback */
+function openFeedback(){
+  var names = {}, opts = '';
+  menu().forEach(function(m){ var k = m.name.toLowerCase(); if (!names[k]) { names[k] = 1; opts += '<option value="' + esc(m.item_id) + '">' + esc(m.name) + '</option>'; } });
+  var html = '<h2>How was your food?</h2><form id="fbForm" novalidate>' +
+    '<fieldset class="faces"><legend>Your rating</legend>' +
+      '<label class="face"><input type="radio" name="rate" value="happy"><span><span class="e" aria-hidden="true">😊</span>Loved it</span></label>' +
+      '<label class="face angry"><input type="radio" name="rate" value="angry"><span><span class="e" aria-hidden="true">😠</span>Not happy</span></label></fieldset>' +
+    '<label class="field"><span>Tell us more <em>(optional)</em></span><textarea class="input" id="fbText" maxlength="1000" placeholder="What did you like? What can we do better?"></textarea></label>' +
+    '<label class="field"><span>Which item? <em>(optional)</em></span><select class="input" id="fbItem"><option value="">— Choose an item —</option>' + opts + '</select></label>' +
+    '<label class="field"><span>Add a photo <em>(optional)</em></span><input class="input" id="fbPhoto" type="file" accept="image/*"></label><img id="fbPrev" class="photo-prev" alt="Preview of your photo" hidden>' +
+    '<p class="err" id="fbErr" role="alert" hidden></p><button type="submit" class="btn btn-primary btn-block" id="fbSubmit" style="margin-top:12px">Send feedback</button></form>';
+  openSheet(html);
+  var photo = null;
+  $('#fbPhoto').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0]; photo = null; $('#fbPrev').hidden = true;
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { e.target.value = ''; return toast('Please choose a photo.'); }
+    compressImage(f, 1280, 0.72).then(function(d){ photo = d; $('#fbPrev').src = d; $('#fbPrev').hidden = false; }).catch(function(er){ toast(er.message); });
+  });
+  $('#fbForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var rate = ($('input[name=rate]:checked') || {}).value, err = $('#fbErr');
+    if (!rate) { err.textContent = 'Please tap a face to rate.'; err.hidden = false; $('input[name=rate]').focus(); return; }
+    var btn = $('#fbSubmit'); btn.disabled = true; btn.textContent = photo ? 'Uploading photo…' : 'Sending…';
+    api('feedback', {rating: rate, comment: $('#fbText').value.trim(), item_id: $('#fbItem').value, client_id: S.clientId,
+      photo: photo ? {data: photo, mime: 'image/jpeg'} : null}).then(function(){
+      $('#sheetBody').innerHTML = '<div class="thanks"><span class="e" aria-hidden="true">' + (rate === 'happy' ? '🥰' : '🙏') + '</span><h2 id="sheetTitle" tabindex="-1">Thank you!</h2><p>' + (rate === 'happy' ? 'We are so glad you enjoyed it. See you again soon!' : 'Sorry it was not great. Thank you for telling us — we will work on it.') + '</p><button type="button" class="btn btn-brand" data-action="close">Back to menu</button></div>';
+      $('#sheetTitle').focus();
+    }).catch(function(e){ btn.disabled = false; btn.textContent = 'Send feedback'; err.textContent = e.message; err.hidden = false; });
+  });
+}
+
+function compressImage(file, maxDim, quality){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var s = Math.min(1, maxDim / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('Could not read that photo. Please try another one.')); };
+    img.src = url;
+  });
+}
+
+/* ---------- chat ---------- */
+var SUGG = ['What\'s for lunch today?', 'Is the canteen open?', 'Post-dinner timings?', 'Veg options under Rs 30', 'What is in the Veg Thali?'];
+function openChat(){
+  $('#chat').hidden = false; $('#chatFab').hidden = true;
+  if (!S.chat.length) { S.chat.push({role:'model', text:'Hi! 👋 I\'m the Canteen Helper. Ask me about today\'s menu, prices, timings or ingredients.'}); renderChat(); }
+  $('#sugg').innerHTML = SUGG.map(function(s){ return '<button type="button" data-ask="' + esc(s) + '">' + esc(s) + '</button>'; }).join('');
+  $('#chatInput').focus();
+}
+function closeChat(){ $('#chat').hidden = true; $('#chatFab').hidden = false; $('#chatFab').focus(); }
+function renderChat(typing){
+  $('#msgs').innerHTML = S.chat.map(function(m){ return '<div class="msg ' + (m.role === 'user' ? 'me' : 'bot') + '">' + esc(m.text) + '</div>'; }).join('') +
+    (typing ? '<div class="msg bot typing" aria-label="Helper is typing"><span></span><span></span><span></span></div>' : '');
+  $('#msgs').scrollTop = $('#msgs').scrollHeight;
+}
+function askChat(text){
+  text = String(text || '').trim(); if (!text) return;
+  var history = S.chat.slice(-6).map(function(m){ return {role: m.role, text: m.text}; });
+  S.chat.push({role:'user', text: text}); renderChat(true); $('#chatInput').value = '';
+  api('chat', {message: text, history: history, client_id: S.clientId}).then(function(r){ S.chat.push({role:'model', text: r.reply}); renderChat(); })
+    .catch(function(e){ S.chat.push({role:'model', text: 'Sorry, I could not answer just now (' + e.message + ').'}); renderChat(); });
+}
+
+/* ---------- toast ---------- */
+var toastT;
+function toast(msg){ var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function(){ t.hidden = true; }, 3200); }
+
+/* ---------- events ---------- */
+function bindEvents(){
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('button, a, [data-action]'); if (!t) return;
+    var d = t.dataset;
+    if (d.tab) return selectTab(d.tab);
+    if (d.add) { addToCart(d.add, 1); var m = byId(d.add); toast('Added ' + (m ? m.name : 'item') + ' 🎉'); return renderPanel(); }
+    if (d.open) return openItem(d.open);
+    if (d.inc && d.inc !== '__sel') { changeQty(d.inc, 1); return afterQty(d.inc, 'inc'); }
+    if (d.dec && d.dec !== '__sel') { changeQty(d.dec, -1); return afterQty(d.dec, 'dec'); }
+    if (d.remove) { changeQty(d.remove, -999); return afterQty(d.remove); }
+    if (d.token) return openToken(d.token);
+    if (d.ask) return askChat(d.ask);
+    if (d.copy) { copyText(d.copy); return; }
+    switch (d.action) {
+      case 'close': return closeSheet();
+      case 'cart': return openCart();
+      case 'checkout': return openCheckout();
+      case 'clear-cart': S.cart = {lines:[], note:''}; saveCart(); renderPanel(); return openCart();
+      case 'orders': return openOrders();
+      case 'feedback': return openFeedback();
+      case 'chat': return openChat();
+      case 'chat-close': return closeChat();
+      case 'retry': renderSkeleton(); return refresh(true);
+    }
+  });
+  document.addEventListener('change', function(e){
+    if (e.target.id === 'vegOnly') { S.vegOnly = e.target.checked; store.set('tifr_veg', S.vegOnly); renderPanel(); var v = $('#vegOnly'); if (v) v.focus(); }
+  });
+  document.addEventListener('error', function(e){
+    var el = e.target; if (el && el.tagName === 'IMG' && el.dataset.ph) { var m = byId(el.dataset.ph); if (m) el.outerHTML = phHTML(m); }
+  }, true);
+  $('#tabs').addEventListener('keydown', function(e){
+    var i = TABS.findIndex(function(t){ return t.id === S.tab; });
+    if (e.key === 'ArrowRight') { e.preventDefault(); selectTab(TABS[(i + 1) % TABS.length].id, true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab(TABS[(i - 1 + TABS.length) % TABS.length].id, true); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { if (sheetOpen()) closeSheet(); else if (!$('#chat').hidden) closeChat(); }
+    if (e.key === 'Tab' && sheetOpen()) trapFocus(e, $('#sheetBox'));
+  });
+  $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); askChat($('#chatInput').value); });
+}
+function afterQty(id, kind){
+  renderPanel();
+  var inCart = sheetOpen() && $('#cartNote');
+  if (inCart) { if (!S.cart.lines.length) return closeSheet(); openCart(); }
+  if (!id) return;
+  var scope = inCart ? $('#sheetBody') : $('#panel');
+  var sel = function(a){ return scope.querySelector('[data-' + a + '="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); };
+  var el = (kind && sel(kind)) || sel('inc') || sel('add') || sel('open');
+  if (el) el.focus({preventScroll: true});
+}
+function trapFocus(e, box){
+  var f = $all('button:not([disabled]), a[href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])', box).filter(function(x){ return x.offsetParent !== null; });
+  if (!f.length) return;
+  var first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+function copyText(text){
+  var done = function(){ toast('Copied: ' + text); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  function fallback(){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){ toast('Please copy: ' + text); } ta.remove(); }
+}
+
+/* =====================================================================
+   DEMO MODE — used only while API_URL is not set. Sample data only.
+   ===================================================================== */
+function demoData(){
+  var R = function(a){ return {item_id:a[0], category:a[1], name:a[2], description:a[3], veg_nonveg:a[4], size_label:a[5], price_rs:a[6], grams:a[7], ingredients:a[8], preparation:a[9], kcal:a[10], protein_g:a[11], carbs_g:a[12], fat_g:a[13], fibre_g:a[14], image_url:'', available:'Y', includes:a[15]||''}; };
+  var rows = [
+    ['B01a','Breakfast','Idli','Soft steamed rice cakes with sambar and coconut chutney','Veg','2 pcs',20,120,'Rice, urad dal, salt; served with sambar and coconut chutney','Fermented batter steamed in idli moulds',160,5,32,1,2],
+    ['B01b','Breakfast','Idli','Soft steamed rice cakes with sambar and coconut chutney','Veg','4 pcs',35,240,'Rice, urad dal, salt; served with sambar and coconut chutney','Fermented batter steamed in idli moulds',320,10,64,2,4],
+    ['B03','Breakfast','Masala Dosa','Crisp dosa filled with spiced potato masala','Veg','1 plate',40,220,'Rice, urad dal, potato, onion, mustard seeds, curry leaves, oil','Dosa roasted on a griddle and filled with potato masala',330,7,52,10,4],
+    ['B05','Breakfast','Poha','Light flattened rice with peanuts and lemon','Veg','1 plate',25,180,'Flattened rice, onion, peanuts, turmeric, curry leaves, lemon','Rinsed poha tossed with tempered spices',240,5,40,7,2],
+    ['B06a','Breakfast','Medu Vada','Crispy lentil doughnuts with chutney','Veg','1 pc',12,60,'Urad dal, green chilli, ginger, curry leaves, oil','Deep-fried',150,5,15,8,2],
+    ['B06b','Breakfast','Medu Vada','Crispy lentil doughnuts with chutney','Veg','2 pcs',22,120,'Urad dal, green chilli, ginger, curry leaves, oil','Deep-fried',300,10,30,16,4],
+    ['B09','Breakfast','Bread Omelette','Two-egg omelette cooked with bread','Non-Veg','1 plate',35,180,'Eggs (2), bread, onion, green chilli, butter','Cooked on a buttered griddle',330,15,30,16,2],
+    ['L01','Lunch','Steamed Rice','Plain steamed rice','Veg','1 bowl',20,200,'Rice, water','Boiled',260,5,57,0.5,1],
+    ['L02','Lunch','Dal Tadka','Yellow dal tempered with ghee and garlic','Veg','1 bowl',30,180,'Toor dal, onion, tomato, garlic, cumin, ghee','Tempered with ghee',180,9,24,5,5],
+    ['L03','Lunch','Sambar','Tangy lentil and vegetable stew','Veg','1 bowl',20,180,'Toor dal, tamarind, drumstick, vegetables','Simmered',130,6,20,3,5],
+    ['L04a','Lunch','Chapati','Soft whole-wheat flatbread','Veg','1 pc',8,40,'Whole wheat flour, water, oil','Roasted on a tawa',110,3,18,3,2],
+    ['L04b','Lunch','Chapati','Soft whole-wheat flatbread','Veg','2 pcs',15,80,'Whole wheat flour, water, oil','Roasted on a tawa',220,6,36,6,4],
+    ['L05','Lunch','Mixed Veg Curry','Seasonal vegetables in onion-tomato gravy','Veg','1 bowl',35,180,'Seasonal vegetables, onion, tomato, spices','Cooked in gravy',170,4,18,9,5],
+    ['L08','Lunch','Chicken Curry','Home-style chicken curry','Non-Veg','1 bowl',75,200,'Chicken, onion, tomato, ginger-garlic, spices','Slow-cooked',300,26,8,18,2],
+    ['L11','Lunch','Chicken Biryani','Hyderabadi dum biryani with raita','Non-Veg','1 plate',90,350,'Basmati rice, chicken, curd, mint, fried onion, spices, ghee','Dum-cooked',600,30,70,20,3],
+    ['L12','Lunch','Curd','Fresh home-set curd','Veg','1 cup',15,100,'Curd','Set in-house',60,3.5,5,3,0],
+    ['L13','Lunch','Papad','Crunchy roasted papad','Veg','1 pc',5,10,'Urad dal papad','Roasted',40,2,5,1.5,1],
+    ['S01a','Snack','Samosa','Crispy pastry with spiced potato filling','Veg','1 pc',12,70,'Refined flour, potato, peas, spices, oil','Deep-fried',230,4,26,12,2],
+    ['S01b','Snack','Samosa','Crispy pastry with spiced potato filling','Veg','2 pcs',22,140,'Refined flour, potato, peas, spices, oil','Deep-fried',460,8,52,24,4],
+    ['S03','Snack','Mirchi Bajji','Hyderabad-style stuffed chilli fritters','Veg','2 pcs',20,120,'Green chillies, gram flour, ajwain, oil','Fried',260,6,24,16,4],
+    ['S05','Snack','Egg Puff','Flaky baked puff with egg masala','Non-Veg','1 pc',25,100,'Puff pastry, egg, onion masala','Baked',310,9,26,19,1],
+    ['D01','Dinner','Maggi Noodles','Late-night classic with vegetables','Veg','1 plate',35,250,'Instant noodles, vegetables','Cooked with vegetables',350,8,50,13,3],
+    ['D04','Dinner','Egg Fried Rice','Wok-tossed rice with egg','Non-Veg','1 plate',70,320,'Rice, eggs, spring onion, soy sauce','Wok-tossed',500,15,70,17,3],
+    ['D08','Dinner','Paneer Roll','Paratha roll with paneer tikka','Veg','1 pc',55,200,'Wheat paratha, paneer tikka, onion, mint chutney','Wrapped',420,16,40,22,3],
+    ['V01','Beverage','Tea','Hot milk tea','Veg','1 cup (150 ml)',10,150,'Tea leaves, milk, sugar','Boiled',70,2,10,2,0],
+    ['V02','Beverage','Filter Coffee','South Indian filter coffee','Veg','1 cup (150 ml)',15,150,'Coffee decoction, milk, sugar','Filter-brewed',80,2.5,10,3,0],
+    ['V05','Beverage','Buttermilk','Spiced chaas','Veg','1 glass',15,200,'Curd, water, ginger, curry leaves, salt','Churned',40,2,4,1.5,0],
+    ['V06','Beverage','Sweet Lassi','Thick sweet lassi','Veg','1 glass',30,250,'Curd, sugar, cardamom','Churned',220,7,32,7,0],
+    ['T01','Thali','Veg Thali','A full, balanced vegetarian meal','Veg','1 thali',65,650,'Steamed rice, dal tadka, mixed veg curry, 2 chapatis, sambar, curd, papad','Freshly cooked lunch combo',950,30,160,25,18,'L01,L02,L05,L04b,L03,L12,L13'],
+    ['T02','Thali','Non-Veg Thali','A hearty meal with chicken curry','Non-Veg','1 thali',85,700,'Steamed rice, dal tadka, chicken curry, 2 chapatis, curd, papad','Freshly cooked lunch combo',1060,50,145,32,13,'L01,L02,L08,L04b,L12,L13']
+  ];
+  var today = businessDate();
+  return {
+    today: today, status: {open: true, message: 'Canteen is OPEN today'},
+    settings: {cash_enabled:'Y', upi_id:'yourcanteen@upi', upi_payee_name:'TIFR Canteen', chat_enabled:'Y',
+      timings: {Breakfast:'7:30 AM – 10:30 AM', Lunch:'12:30 PM – 2:30 PM', Snack:'4:30 PM – 6:30 PM', Dinner:'9:00 PM – 1:30 AM', Beverage:'All day'}},
+    news: [
+      {id:'N1', title:'Welcome to the new canteen app! 🎉', message:'Order from your phone, pay by UPI or cash, and collect with your token.', type:'update', start_date: today, end_date:'', active:'Y'},
+      {id:'N2', title:'Tea + Samosa combo', message:'Evening special: tea with one samosa. Ask at the counter.', type:'offer', start_date: today, end_date:'', active:'Y'},
+      {id:'N3', title:'Closed on 25 December', message:'The canteen will be closed for the holiday. Happy holidays!', type:'closed', start_date:'2026-12-25', end_date:'2026-12-25', active:'Y'}
+    ],
+    menu: rows.map(R)
+  };
+}
+var demoOrders = {};
+function demoApi(action, p){
+  return new Promise(function(res, rej){ setTimeout(function(){
+    try {
+      var d = demoData(), byIdD = {}; d.menu.forEach(function(m){ byIdD[m.item_id] = m; });
+      var price = function(items){ var lines = [], total = 0; items.forEach(function(it){ var m = byIdD[it.item_id]; if (!m) return; var lt = m.price_rs * it.qty; total += lt; lines.push({item_id:m.item_id, name:m.name, size_label:m.size_label, category:m.category, qty:it.qty, price:m.price_rs, line_total:lt}); }); return {lines: lines, total: Math.round(total*100)/100, problems: []}; };
+      if (action === 'bootstrap') return res(d);
+      if (action === 'quote') return res(price(p.items));
+      if (action === 'placeOrder') {
+        var n = (store.get('demo_tok_' + d.today, 0) || 0) + 1; store.set('demo_tok_' + d.today, n);
+        var q = price(p.items);
+        var o = {order_id: uid(), token: 'TIFR-' + ('000' + n).slice(-4), date: d.today, total_rs: q.total, meal_type: 'Lunch', payment_method: p.payment_method,
+          payment_status: p.payment_method === 'UPI' ? 'Pending verification' : 'Pay at counter', booking_status: 'Booked', items: q.lines, created_at: new Date().toISOString()};
+        demoOrders[o.order_id] = o; return res(o);
+      }
+      if (action === 'orderStatus') return res((p.order_ids || []).map(function(id){ return demoOrders[id]; }).filter(Boolean));
+      if (action === 'feedback') return res({thanks: true});
+      if (action === 'chat') return res({reply: demoReply(p.message, d)});
+      rej(new Error('Not available in demo.'));
+    } catch(e){ rej(e); }
+  }, 350); });
+}
+function demoReply(msg, d){
+  var q = msg.toLowerCase(), t = d.settings.timings;
+  if (/(allerg|diabet|health|pregnan|doctor|medical|gluten|lactose)/.test(q)) return 'For health, diet or allergy questions, please check with a doctor. Our counter staff can also confirm the exact ingredients.';
+  if (/(open|closed|status)/.test(q)) return d.status.message + '. 😊';
+  if (/(time|timing|hour|when|night)/.test(q)) return 'Our timings:\n• Breakfast: ' + t.Breakfast + '\n• Lunch: ' + t.Lunch + '\n• Evening Snacks: ' + t.Snack + '\n• Dinner (Post-Dinner menu): ' + t.Dinner + '\n• Beverages: ' + t.Beverage;
+  var under = q.match(/under\s*(?:rs\.?\s*)?(\d+)/);
+  if (under) { var max = +under[1]; var l = d.menu.filter(function(m){ return m.price_rs <= max && (/non/.test(q) || !/veg/.test(q) || !isNV(m)); }); return l.length ? 'Under Rs ' + max + ':\n' + l.slice(0, 10).map(function(m){ return '• ' + m.name + ' (' + m.size_label + ') — Rs ' + m.price_rs; }).join('\n') : 'Nothing under Rs ' + max + ' right now.'; }
+  var hits = d.menu.filter(function(m){ return m.name.toLowerCase().split(' ').some(function(w){ return w.length > 2 && q.indexOf(w) >= 0; }); });
+  if (hits.length) return hits.slice(0, 5).map(function(m){ return '• ' + m.name + ' (' + m.size_label + '): Rs ' + m.price_rs.toFixed(2) + ' — ' + m.ingredients; }).join('\n');
+  var cats = {Breakfast:/breakfast/, Lunch:/lunch/, Snack:/snack|evening/, Dinner:/dinner|post/, Beverage:/drink|beverage|juice|tea|coffee/};
+  for (var c in cats) if (cats[c].test(q)) return c + ' today:\n' + d.menu.filter(function(m){ return m.category === c; }).map(function(m){ return '• ' + m.name + ' (' + m.size_label + ') — Rs ' + m.price_rs; }).join('\n');
+  return 'I can help with the menu, prices, timings and ingredients. Try "What\'s for lunch?" 🙂 (Demo answers — the real AI helper works once the app is connected.)';
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
